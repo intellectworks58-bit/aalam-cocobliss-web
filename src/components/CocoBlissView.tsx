@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Download,
   Droplets,
@@ -32,9 +34,6 @@ import {
   OrnamentalRibbonHeader,
   Reveal,
   ScrollProgressBar,
-  SpotlightTiltCard,
-  StaggerGrid,
-  staggerItemVariant,
 } from "./MotionPrimitives";
 import { BrochureDownloadShelf } from "./BrochureDownloadShelf";
 import { EnquirySection } from "./EnquirySection";
@@ -71,11 +70,29 @@ export function CocoBlissView() {
   const { openBrochure, openEnquiry } = useAppModal();
   const [selectedShowcaseIdx, setSelectedShowcaseIdx] = useState(0);
   const [selectedAmenityGroupIdx, setSelectedAmenityGroupIdx] = useState(0);
+  const [selectedEcoIdx, setSelectedEcoIdx] = useState(0);
+  const [ecoPaused, setEcoPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const activeShowcase =
     COCO_BLISS_CONTENT.architecturalShowcases[selectedShowcaseIdx];
   const activeAmenityGroup =
     COCO_BLISS_CONTENT.amenityGroups[selectedAmenityGroupIdx];
+  const ecoCommitments = COCO_BLISS_CONTENT.ecoCommitments;
+  useEffect(() => {
+    if (ecoPaused || prefersReducedMotion || ecoCommitments.length < 2) return;
+    const timer = window.setTimeout(() => {
+      setSelectedEcoIdx((current) => (current + 1) % ecoCommitments.length);
+    }, 6200);
+    return () => window.clearTimeout(timer);
+  }, [ecoPaused, prefersReducedMotion, selectedEcoIdx, ecoCommitments.length]);
+
+  const stepEco = (direction: -1 | 1) => {
+    setSelectedEcoIdx(
+      (current) =>
+        (current + direction + ecoCommitments.length) % ecoCommitments.length
+    );
+  };
 
   return (
     <div className="site-page min-h-screen bg-white text-[#141414]">
@@ -84,6 +101,7 @@ export function CocoBlissView() {
       {/* 1. COMPACT FULL-SIZE ANIMATED HERO BANNER */}
       <CinemaBannerHero
         theme="coco-bliss"
+        minimal
         slides={COCO_SLIDES}
         eyebrow="K-RERA/PRJ/PKD/132/2025 · EcoSerenity Villas & Plots"
         scriptAccent="EcoSerenity Living"
@@ -146,51 +164,155 @@ export function CocoBlissView() {
         ]}
       />
 
-      {/* 2. SUSTAINABLE COMMITMENTS + BRAND RERA EMBLEM */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F7F7F8] border-b border-[#E5E7EB]">
-        <div className="max-w-7xl mx-auto space-y-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] shadow-sm">
+      {/* 2. IMAGE-LED ECO LIVING SHOWCASE */}
+      <section
+        onMouseEnter={() => setEcoPaused(true)}
+        onMouseLeave={() => setEcoPaused(false)}
+        className="overflow-hidden border-b border-[#E5E7EB] bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+      >
+        <div className="mx-auto max-w-7xl space-y-7 sm:space-y-8">
+          <div className="mx-auto max-w-2xl space-y-2 text-center">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#78806F]">
+              Conscious Living · Coco Bliss
+            </span>
+            <h2 className="font-display text-2xl font-semibold leading-tight text-[#141414] sm:text-4xl">
+              A lighter footprint, naturally.
+            </h2>
+            <p className="text-xs leading-relaxed text-[#6B7280] sm:text-sm">
+              Thoughtful details that care for the Anaikatti landscape and make everyday living feel effortless.
+            </p>
+          </div>
+
+          <div className="flex items-center justify-center gap-1 border-b border-[#E5E7EB] sm:gap-5">
+            {ecoCommitments.map((eco, idx) => {
+              const tabLabels = ["Plastic-free", "Solar-lit", "Water-wise"];
+              const selected = idx === selectedEcoIdx;
+              return (
+                <button
+                  key={eco.title}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setSelectedEcoIdx(idx)}
+                  className={`relative flex-1 cursor-pointer px-2 pb-3 pt-2 text-[9px] font-semibold uppercase tracking-[0.12em] transition-colors sm:flex-none sm:px-4 sm:text-[11px] sm:tracking-[0.16em] ${
+                    selected ? "text-[#141414]" : "text-[#9CA3AF] hover:text-[#4B5563]"
+                  }`}
+                >
+                  {tabLabels[idx]}
+                  {selected && (
+                    <motion.span
+                      layoutId="coco-eco-tab"
+                      transition={{ duration: 0.3, ease: LUXURY_EASE }}
+                      className="absolute inset-x-2 -bottom-px h-[2px] bg-[#7A6848] sm:inset-x-4"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mx-auto max-w-6xl">
+            <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[0.92fr_1.16fr_0.92fr] md:gap-5">
+              {([-1, 0, 1] as const).map((offset) => {
+                const ecoIndex =
+                  (selectedEcoIdx + offset + ecoCommitments.length) % ecoCommitments.length;
+                const eco = ecoCommitments[ecoIndex];
+                const selected = offset === 0;
+                const Icon = ecoIndex === 0 ? Leaf : ecoIndex === 1 ? Sun : Droplets;
+
+                return (
+                  <motion.button
+                    key={`${offset}-${eco.title}`}
+                    type="button"
+                    aria-label={`Show ${eco.title}`}
+                    aria-pressed={selected}
+                    onClick={() => setSelectedEcoIdx(ecoIndex)}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 16, scale: 0.97 }}
+                    animate={{
+                      opacity: selected ? 1 : 0.72,
+                      y: 0,
+                      scale: selected ? 1 : 0.94,
+                    }}
+                    whileHover={prefersReducedMotion ? undefined : { y: -4, scale: selected ? 1.01 : 0.96 }}
+                    transition={{ duration: 0.5, delay: Math.abs(offset) * 0.06, ease: LUXURY_EASE }}
+                    className={`group relative isolate w-full cursor-pointer overflow-hidden rounded-2xl bg-[#263126] text-left shadow-[0_18px_42px_rgba(17,24,39,0.14)] md:block ${
+                      selected
+                        ? "h-[330px] sm:h-[360px] lg:h-[390px]"
+                        : "hidden h-[250px] sm:h-[280px] lg:h-[310px]"
+                    }`}
+                  >
+                    <motion.img
+                      src={eco.image}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      animate={prefersReducedMotion ? undefined : { scale: selected ? 1 : 1.035 }}
+                      whileHover={prefersReducedMotion ? undefined : { scale: 1.07 }}
+                      transition={{ duration: 0.8, ease: LUXURY_EASE }}
+                      className="absolute inset-0 -z-20 h-full w-full object-cover"
+                    />
+                    <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#10140F]/90 via-[#10140F]/18 to-black/5" />
+                    <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md sm:left-5 sm:top-5">
+                      <Icon className="h-3.5 w-3.5 text-[#E5D4A3]" />
+                      0{ecoIndex + 1} / 03
+                    </span>
+                    <span className="absolute inset-x-4 bottom-4 rounded-xl border border-white/35 bg-white/95 px-4 py-3 text-[#141414] shadow-sm backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:px-5 sm:py-4">
+                      <span className="block font-display text-base font-semibold sm:text-lg">
+                        {eco.title}
+                      </span>
+                      <span className="mt-1 block text-[11px] leading-relaxed text-[#5D625B] sm:text-xs">
+                        {eco.desc}
+                      </span>
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 flex items-center justify-center gap-4 text-xs text-[#6B7280]">
+              <button
+                type="button"
+                aria-label="Previous sustainability feature"
+                onClick={() => stepEco(-1)}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#D1D5DB] text-[#141414] transition hover:border-[#7A6848] hover:bg-[#F7F7F8]"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <span className="min-w-14 text-center font-sans tabular-nums tracking-[0.14em]">
+                0{selectedEcoIdx + 1} <span className="text-[#C4C7C1]">/</span> 0{ecoCommitments.length}
+              </span>
+              <button
+                type="button"
+                aria-label="Next sustainability feature"
+                onClick={() => stepEco(1)}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#D1D5DB] text-[#141414] transition hover:border-[#7A6848] hover:bg-[#F7F7F8]"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 rounded-2xl border border-[#E5E7EB] bg-[#F7F7F8] px-5 py-4 sm:flex-row sm:px-6">
             <img
               src={PROJECTS["coco-bliss"].logoImage}
-              alt="Coco Bliss EcoSerenity Logo"
-              className="h-14 w-auto object-contain"
+              alt="Coco Bliss EcoSerenity logo"
+              className="h-10 w-auto object-contain"
             />
-            <div className="flex flex-wrap gap-6 text-xs sm:text-sm">
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-center text-[11px] sm:text-left sm:text-xs">
               <div>
-                <span className="font-sans tabular-nums text-base sm:text-lg font-semibold text-[#141414] block">
+                <span className="block font-semibold text-[#141414]">
                   K-RERA/PRJ/PKD/132/2025
                 </span>
                 <span className="text-[#6B7280]">www.rera.kerala.gov.in</span>
               </div>
               <div>
-                <span className="font-sans tabular-nums text-base sm:text-lg font-semibold text-[#141414] block">
+                <span className="block font-semibold text-[#141414]">
                   Block A (73) &amp; Block B (78)
                 </span>
                 <span className="text-[#6B7280]">1,845 – 5,605 Sq.Ft Plots</span>
               </div>
             </div>
           </div>
-
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {COCO_BLISS_CONTENT.ecoCommitments.map((eco, i) => {
-              const Icon = i === 0 ? Leaf : i === 1 ? Sun : Droplets;
-              return (
-                <motion.div key={eco.title} variants={staggerItemVariant}>
-                  <SpotlightTiltCard className="h-full rounded-2xl bg-white border border-[#E5E7EB] p-6 space-y-2.5 shadow-sm">
-                    <div className="w-11 h-11 rounded-xl bg-[#F7F7F8] border border-[#E5E7EB] text-[#141414] flex items-center justify-center">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h2 className="font-display text-xl font-semibold text-[#141414]">
-                      {eco.title}
-                    </h2>
-                    <p className="text-sm text-[#6B7280] leading-relaxed">
-                      {eco.desc}
-                    </p>
-                  </SpotlightTiltCard>
-                </motion.div>
-              );
-            })}
-          </StaggerGrid>
         </div>
       </section>
 
@@ -355,10 +477,10 @@ export function CocoBlissView() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeAmenityGroup.category}
-              initial={{ opacity: 0, y: 10 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: LUXURY_EASE }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.4, ease: LUXURY_EASE }}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
             >
               {activeAmenityGroup.items.map((am, i) => {
@@ -373,25 +495,47 @@ export function CocoBlissView() {
                       : Wine
                     : Trophy;
                 return (
-                  <SpotlightTiltCard
+                  <motion.article
                     key={`${am.num}-${am.title}`}
-                    className="rounded-2xl bg-[#F7F7F8] border border-[#E5E7EB] p-5 space-y-2.5"
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.985 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                    transition={{ duration: 0.48, delay: i * 0.07, ease: LUXURY_EASE }}
+                    className="group relative isolate min-h-[260px] overflow-hidden rounded-2xl bg-[#233127] shadow-[0_16px_38px_rgba(17,24,39,0.14)] sm:min-h-[280px]"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-sans tabular-nums text-2xl font-semibold text-[#141414]">
-                        {am.num}
+                    <motion.img
+                      src={am.image}
+                      alt={am.alt}
+                      loading="lazy"
+                      decoding="async"
+                      animate={prefersReducedMotion ? undefined : { scale: 1 }}
+                      whileHover={prefersReducedMotion ? undefined : { scale: 1.06 }}
+                      transition={{ duration: 0.8, ease: LUXURY_EASE }}
+                      className="absolute inset-0 -z-20 h-full w-full object-cover"
+                    />
+                    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#10140F]/95 via-[#10140F]/35 to-black/10 transition-colors duration-500 group-hover:from-[#10140F]/90" />
+
+                    <div className="absolute inset-x-4 top-4 flex items-center justify-between sm:inset-x-5 sm:top-5">
+                      <span className="rounded-full border border-white/30 bg-black/20 px-3 py-1.5 font-sans text-[10px] font-semibold tracking-[0.14em] text-white backdrop-blur-md">
+                        {am.num} / 12
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-white border border-[#E5E7EB] text-[#141414] flex items-center justify-center">
-                        <Icon className="w-5 h-5" />
-                      </div>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/35 bg-white/15 text-white backdrop-blur-md transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105">
+                        <Icon className="h-4 w-4" />
+                      </span>
                     </div>
-                    <h3 className="font-display text-lg font-semibold text-[#141414]">
-                      {am.title}
-                    </h3>
-                    <p className="text-sm text-[#6B7280] leading-relaxed">
-                      {am.desc}
-                    </p>
-                  </SpotlightTiltCard>
+
+                    <div className="absolute inset-x-4 bottom-4 text-white sm:inset-x-5 sm:bottom-5">
+                      <span className="mb-1 block text-[9px] font-semibold uppercase tracking-[0.18em] text-white/70">
+                        Coco Bliss · Amenity {am.num}
+                      </span>
+                      <h3 className="font-display text-lg font-semibold leading-snug sm:text-xl">
+                        {am.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-white/80 sm:text-sm">
+                        {am.desc}
+                      </p>
+                    </div>
+                  </motion.article>
                 );
               })}
             </motion.div>

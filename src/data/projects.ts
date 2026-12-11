@@ -207,14 +207,20 @@ export const COCO_BLISS_CONTENT = {
     {
       title: "Plastic Free Zone",
       desc: "Committed to preserving the Anaikatti biosphere through a conscious, plastic-free campus.",
+      image: "/images/coco-bliss/crops/palm-aerial.jpg",
+      alt: "Coco Bliss palm canopy and green estate",
     },
     {
       title: "Solar Street Lights",
       desc: "Internal 9.00m avenues illuminated cleanly by solar-powered fixtures pairing safety with low impact.",
+      image: "/images/coco-bliss/crops/gate.jpg",
+      alt: "Coco Bliss landscaped entrance and internal avenue",
     },
     {
       title: "Automated Irrigation",
       desc: "The Future of Effortless Farming — smart water-conserving networks nurturing lush coconut & flora.",
+      image: "/images/coco-bliss/crops/manicured-lawn.jpg",
+      alt: "Coco Bliss landscaped lawn and tropical planting",
     },
   ],
   whyAnaikatti: [
@@ -263,28 +269,28 @@ export const COCO_BLISS_CONTENT = {
     {
       category: "For the Ultimate Relaxation",
       items: [
-        { num: "01", title: "Swimming Pool", desc: "Sparkling deck pool with panoramic green views." },
-        { num: "02", title: "Lavish SPA", desc: "Bespoke spa treatments crafted to refresh and rejuvenate body and mind." },
-        { num: "03", title: "Meditation Hall", desc: "Quiet sanctuary designed to cultivate mindfulness and inner stillness." },
-        { num: "04", title: "Yoga Pavilion", desc: "Peaceful pavilion amidst lush greenery for daily alignment." },
-        { num: "05", title: "Library", desc: "Carefully curated reading lounge for inspiration and slow afternoons." },
+        { num: "01", title: "Swimming Pool", desc: "Sparkling deck pool with panoramic green views.", image: "/images/coco-bliss/crops/swimming-pool.jpg", alt: "Coco Bliss timber deck swimming pool" },
+        { num: "02", title: "Lavish SPA", desc: "Bespoke spa treatments crafted to refresh and rejuvenate body and mind.", image: "/images/coco-bliss/crops/clubhouse.jpg", alt: "Coco Bliss clubhouse and wellness setting" },
+        { num: "03", title: "Meditation Hall", desc: "Quiet sanctuary designed to cultivate mindfulness and inner stillness.", image: "/images/coco-bliss/crops/garden-plaza.jpg", alt: "Quiet landscaped garden plaza at Coco Bliss" },
+        { num: "04", title: "Yoga Pavilion", desc: "Peaceful pavilion amidst lush greenery for daily alignment.", image: "/images/coco-bliss/crops/villa-pergola.jpg", alt: "Shaded pergola surrounded by greenery" },
+        { num: "05", title: "Library", desc: "Carefully curated reading lounge for inspiration and slow afternoons.", image: "/images/coco-bliss/crops/villa-veranda.jpg", alt: "Coco Bliss villa veranda framed by tropical palms" },
       ],
     },
     {
       category: "For Socializing & Entertainment",
       items: [
-        { num: "06", title: "Mini Theatre", desc: "Intimate state-of-the-art screening lounge for family film nights." },
-        { num: "07", title: "Grand Party Hall", desc: "Celebrate life's milestones with elegance in an expansive hall." },
-        { num: "08", title: "Outdoor Party Lawn", desc: "Vast landscaped lawn ideal for starlit gatherings and festivities." },
-        { num: "09", title: "Event & Conference Facilities", desc: "Sophisticated conference rooms for offsite workshops and retreats." },
+        { num: "06", title: "Mini Theatre", desc: "Intimate state-of-the-art screening lounge for family film nights.", image: "/images/banners/coco-clubhouse-twilight.jpg", alt: "Coco Bliss clubhouse at twilight" },
+        { num: "07", title: "Grand Party Hall", desc: "Celebrate life's milestones with elegance in an expansive hall.", image: "/images/coco-bliss/crops/clubhouse.jpg", alt: "Coco Bliss clubhouse pavilion" },
+        { num: "08", title: "Outdoor Party Lawn", desc: "Vast landscaped lawn ideal for starlit gatherings and festivities.", image: "/images/coco-bliss/crops/manicured-lawn.jpg", alt: "Open manicured lawn at Coco Bliss" },
+        { num: "09", title: "Event & Conference Facilities", desc: "Sophisticated conference rooms for offsite workshops and retreats.", image: "/images/coco-bliss/crops/villa-pergola.jpg", alt: "Coco Bliss shaded pergola and gathering space" },
       ],
     },
     {
       category: "For the Active Soul",
       items: [
-        { num: "10", title: "State-of-the-Art Gym", desc: "World-class fitness studio to energize daily workouts." },
-        { num: "11", title: "Turf Court", desc: "Professional-grade outdoor turf court for football, badminton, and tournaments." },
-        { num: "12", title: "Indoor Games", desc: "Table tennis, board games, and lively indoor recreation for every age." },
+        { num: "10", title: "State-of-the-Art Gym", desc: "World-class fitness studio to energize daily workouts.", image: "/images/coco-bliss/crops/luxury-villa.jpg", alt: "Coco Bliss villa and landscaped grounds" },
+        { num: "11", title: "Turf Court", desc: "Professional-grade outdoor turf court for football, badminton, and tournaments.", image: "/images/coco-bliss/crops/turf-court.jpg", alt: "Coco Bliss outdoor turf court" },
+        { num: "12", title: "Indoor Games", desc: "Table tennis, board games, and lively indoor recreation for every age.", image: "/images/coco-bliss/crops/kids-park.jpg", alt: "Coco Bliss family recreation and play grounds" },
       ],
     },
   ],

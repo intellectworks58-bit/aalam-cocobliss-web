@@ -5,15 +5,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  BookOpen,
   Compass,
-  Download,
   Leaf,
   ShieldCheck,
   Sun,
 } from "lucide-react";
-import { PROJECTS } from "@/data/projects";
-import { useAppModal } from "./AppContext";
 import { CinemaBannerHero, type CinemaSlide } from "./CinemaBannerHero";
 import {
   SpotlightShowcaseCarousel,
@@ -134,8 +130,6 @@ const PORTAL_SHOWCASE_CATEGORIES: SpotlightCategory[] = [
 ];
 
 export function PortalView() {
-  const { openBrochure, openEnquiry } = useAppModal();
-
   return (
     <div className="site-page min-h-screen bg-white text-[#141414]">
       <ScrollProgressBar />
@@ -143,9 +137,9 @@ export function PortalView() {
       {/* 1. COMPACT FULL-SIZE ANIMATED PHOTOGRAPH HERO */}
       <CinemaBannerHero
         theme="portal"
+        minimal
         slides={PORTAL_SLIDES}
-        eyebrow="Anaikatti · Western Ghats Hidden Crown"
-        scriptAccent="Our Roots & Sanctuary"
+        eyebrow=""
         headline={
           <>
             Two Sanctuaries.{" "}
@@ -154,17 +148,7 @@ export function PortalView() {
             </span>
           </>
         }
-        subheadline="Discover AALAM Resorts & Villas across 33 mist-kissed acres alongside our foundational sister estate Coco Bliss — crafted for peaceful hill living, generational heritage, and managed rental yields."
-        stats={[
-          { value: "33 Ac", label: "Aalam Retreat" },
-          { value: "147", label: "Aalam Plots" },
-          { value: "151", label: "Coco Bliss Plots" },
-        ]}
-        rightBadge={
-          <span className="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#E5E7EB] text-[11px] font-semibold tracking-wider text-[#141414] shadow-sm">
-            K-RERA &amp; 33 Acres · Anaikatti
-          </span>
-        }
+        subheadline=""
         actions={
           <>
             <Link
@@ -183,14 +167,6 @@ export function PortalView() {
               <ArrowRight className="w-4 h-4" />
             </Link>
 
-            <button
-              type="button"
-              onClick={() => openBrochure("aalam", 1)}
-              className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
-            >
-              <BookOpen className="w-4 h-4 text-[#E6C46D]" />
-              <span>Brochures</span>
-            </button>
           </>
         }
       />
@@ -213,168 +189,80 @@ export function PortalView() {
         categories={PORTAL_SHOWCASE_CATEGORIES}
       />
 
-      {/* 3. EDITORIAL BENTO COMMUNITY SHOWCASE (1 + 2 CAMPAIGN CARDS) */}
-      <section id="projects" className="nav-scroll-target py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto space-y-10">
-          <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E5E7EB] pb-6">
+      {/* 3. TWO PROJECT BRAND BANNERS */}
+      <section id="projects" className="nav-scroll-target py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F7F7F8]">
+        <div className="max-w-7xl mx-auto space-y-7 sm:space-y-9">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2.5 max-w-2xl">
-              <OrnamentalRibbonHeader title="Explore Both Communities" />
+              <OrnamentalRibbonHeader title="Two Anaikatti Communities" />
               <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414] leading-tight">
-                Two Complementary Ways to Belong
+                Find the retreat that feels like yours
               </h2>
             </div>
             <p className="text-sm sm:text-base text-[#6B7280] max-w-md leading-relaxed">
-              Born from the same stewardship — explore AALAM and Coco Bliss side by side.
+              AALAM and Coco Bliss share a love of the Western Ghats, with distinct ways to live, unwind, and grow.
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* TOP FEATURED WIDE CARD — AALAM */}
-            <Reveal className="lg:col-span-2">
-              <div className="relative rounded-2xl overflow-hidden min-h-[300px] sm:min-h-[340px] border border-[#E5E7EB] shadow-[0_18px_50px_rgba(17,24,39,0.1)] group flex items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <Reveal>
+              <article className="relative isolate group flex min-h-[390px] sm:min-h-[430px] overflow-hidden rounded-3xl bg-[#173A30] shadow-[0_18px_50px_rgba(17,24,39,0.12)]">
                 <img
-                  src="/images/banners/aalam-gateway-hero.jpg"
-                  alt="AALAM Resorts & Villas 33-Acre Sanctuary Gateway"
-                  className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
+                  src="/images/banners/aalam-valley-mist.jpg"
+                  alt="Aerial valley views across AALAM's Anaikatti retreat"
+                  className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/82 via-black/52 to-black/15" />
-
-                <div className="relative z-10 p-7 sm:p-10 lg:p-12 max-w-xl space-y-4 text-white">
-                  <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] font-semibold text-white/85">
-                    <span>AALAM Resorts &amp; Villas</span>
-                    <span className="h-3 w-px bg-white/35" aria-hidden="true" />
-                    <span className="text-[#E6C46D]">33 Acres · 147 Plots</span>
-                  </div>
-
-                  <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold uppercase leading-[1.12] tracking-tight">
-                    Beyond the Ordinary.{" "}
-                    <span className="text-[#E6C46D]">
-                      Where Families Grow Together.
-                    </span>
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#102C25]/95 via-[#173A30]/62 to-[#173A30]/10" />
+                <div className="mt-auto w-full p-6 sm:p-8 lg:p-9 text-white">
+                  <span className="inline-flex rounded-full border border-white/30 bg-[#173A30]/55 px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E5D4A3]">
+                    33 Acres · 147 Villa Plots
+                  </span>
+                  <h3 className="mt-4 font-display text-2xl sm:text-3xl font-semibold leading-tight">
+                    AALAM
+                    <span className="block text-[#E5D4A3]">Grow together.</span>
                   </h3>
-
-                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-md">
-                    Flagship 33-acre wellness retreat in Anaikatti with Managed Rental Program, Infinity Valley Deck, and silent e-buggy avenues.
+                  <p className="mt-3 max-w-lg text-sm text-white/85 leading-relaxed">
+                    A 33-acre wellness retreat with private villas, outdoor experiences, and an optional managed rental program.
                   </p>
-
-                  <div className="pt-1 flex flex-wrap items-center gap-3">
-                    <Link
-                      href="/aalam"
-                      className="px-5 py-2.5 rounded-lg bg-white hover:bg-[#F7F7F8] text-[#141414] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition"
-                    >
-                      <span>Explore AALAM</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    <a
-                      href={PROJECTS.aalam.brochurePdfUrl}
-                      download={PROJECTS.aalam.brochureFilename}
-                      className="px-4 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Brochure PDF</span>
-                    </a>
-                  </div>
+                  <Link
+                    href="/aalam"
+                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#173A30] transition hover:bg-[#F4EFE2]"
+                  >
+                    <span>Explore AALAM</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
                 </div>
-              </div>
+              </article>
             </Reveal>
 
-            {/* BOTTOM LEFT CARD — COCO BLISS */}
-            <Reveal delay={0.05}>
-              <div className="relative rounded-2xl overflow-hidden min-h-[290px] sm:min-h-[320px] border border-[#E5E7EB] shadow-[0_14px_40px_rgba(17,24,39,0.08)] group flex items-end">
+            <Reveal delay={0.08}>
+              <article className="relative isolate group flex min-h-[390px] sm:min-h-[430px] overflow-hidden rounded-3xl bg-[#633C2D] shadow-[0_18px_50px_rgba(17,24,39,0.12)]">
                 <img
                   src="/images/banners/coco-clubhouse-twilight.jpg"
-                  alt="Coco Bliss EcoSerenity Terracotta Clubhouse"
-                  className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
+                  alt="Coco Bliss terracotta clubhouse framed by tropical greenery"
+                  className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/15" />
-
-                <div className="relative z-10 p-6 sm:p-8 max-w-md space-y-3.5 text-white w-full">
-                  <div className="flex flex-wrap items-center gap-2.5 text-[10px] uppercase tracking-[0.16em] font-semibold text-white/80">
-                    <span>Coco Bliss</span>
-                    <span className="h-3 w-px bg-white/35" aria-hidden="true" />
-                    <span className="text-[#E6C46D]">151 RERA Plots</span>
-                  </div>
-
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold uppercase leading-snug">
-                    Mindful Living,{" "}
-                    <span className="text-[#E6C46D]">Redefined.</span>
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#472A21]/95 via-[#633C2D]/62 to-[#633C2D]/10" />
+                <div className="mt-auto w-full p-6 sm:p-8 lg:p-9 text-white">
+                  <span className="inline-flex rounded-full border border-white/30 bg-[#633C2D]/55 px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F0D7C6]">
+                    151 RERA Plots · Anaikatti
+                  </span>
+                  <h3 className="mt-4 font-display text-2xl sm:text-3xl font-semibold leading-tight">
+                    Coco Bliss
+                    <span className="block text-[#F0D7C6]">Mindful living, redefined.</span>
                   </h3>
-
-                  <p className="text-xs text-white/80 leading-relaxed">
-                    Palm-grove sanctuary with Clubhouse, Pool, solar-lit 9m roads &amp; Face/OTP smart security.
+                  <p className="mt-3 max-w-lg text-sm text-white/85 leading-relaxed">
+                    A palm-lined community with a terracotta clubhouse, swimming pool, and RERA-registered plots.
                   </p>
-
-                  <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <Link
-                        href="/coco-bliss"
-                        className="px-4 py-2 rounded-lg bg-white hover:bg-[#F7F7F8] text-[#141414] text-xs font-semibold inline-flex items-center gap-1.5 transition"
-                      >
-                        <span>Explore Coco Bliss</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                      <a
-                        href={PROJECTS["coco-bliss"].brochurePdfUrl}
-                        download={PROJECTS["coco-bliss"].brochureFilename}
-                        className="px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-medium inline-flex items-center gap-1 transition"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>PDF</span>
-                      </a>
-                    </div>
-                    <span className="text-[10px] uppercase tracking-wider text-white/70 font-mono">
-                      K-RERA/PRJ/PKD/132/2025
-                    </span>
-                  </div>
+                  <Link
+                    href="/coco-bliss"
+                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#633C2D] transition hover:bg-[#F6ECE5]"
+                  >
+                    <span>Explore Coco Bliss</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
                 </div>
-              </div>
-            </Reveal>
-
-            {/* BOTTOM RIGHT CARD — MANAGED RENTAL & SITE VISIT */}
-            <Reveal delay={0.1}>
-              <div className="relative rounded-2xl overflow-hidden min-h-[290px] sm:min-h-[320px] border border-[#E5E7EB] shadow-[0_14px_40px_rgba(17,24,39,0.08)] group flex items-end">
-                <img
-                  src="/images/banners/aalam-courtyard-villa.jpg"
-                  alt="AALAM Courtyard Plunge Pool Villa"
-                  className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/15" />
-
-                <div className="relative z-10 p-6 sm:p-8 max-w-md space-y-3.5 text-white w-full">
-                  <div className="flex items-center gap-2.5 text-[10px] uppercase tracking-[0.16em] font-semibold text-white/80">
-                    <span>Managed Rental Program</span>
-                    <span className="h-3 w-px bg-white/35" aria-hidden="true" />
-                    <span className="text-[#E6C46D]">Anaikatti</span>
-                  </div>
-
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold uppercase leading-snug">
-                    You Own. We Manage.{" "}
-                    <span className="text-[#E6C46D]">We Share.</span>
-                  </h3>
-
-                  <p className="text-xs text-white/80 leading-relaxed">
-                    Stay with your family anytime, and earn passive resort rental income when you are away.
-                  </p>
-
-                  <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => openEnquiry({ project: "Both Projects" })}
-                      className="px-4 py-2 rounded-lg bg-white hover:bg-[#F7F7F8] text-[#141414] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition"
-                    >
-                      <span>Book Private Visit</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openBrochure("aalam", 1)}
-                      className="px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-medium cursor-pointer transition"
-                    >
-                      Preview Dossiers
-                    </button>
-                  </div>
-                </div>
-              </div>
+              </article>
             </Reveal>
           </div>
         </div>

@@ -52,18 +52,15 @@ export function BrochureDownloadShelf({
                 >
                   <div className="relative h-48 sm:h-56 overflow-hidden group bg-[#F7F7F8]">
                     <img
-                      src={p.spreads[0].image}
-                      alt={`${p.name} Official Brochure Cover Spread`}
-                      className="w-full h-full object-cover object-right transition-transform duration-700 group-hover:scale-105"
+                      src={p.heroImage}
+                      alt={`${p.name} project in Anaikatti`}
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-white via-white/15 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
 
-                    <div className="absolute top-4 left-4 flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-white/95 text-[#141414] border border-[#E5E7EB] shadow-sm">
-                        10 Full Spreads · Print PDF
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#141414]/80 backdrop-blur-md text-white">
-                        {isAalam ? "8.5 MB" : "9.8 MB"}
+                    <div className="absolute top-4 left-4">
+                      <span className="px-3 py-1 rounded-full text-[11px] font-medium bg-white/95 text-[#141414] border border-white/60 shadow-sm">
+                        Official Brochure · 10 Spreads
                       </span>
                     </div>
 

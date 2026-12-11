@@ -29,6 +29,7 @@ interface CinemaBannerHeroProps {
   theme?: "aalam" | "coco-bliss" | "portal";
   rightBadge?: React.ReactNode;
   stats?: { value: string; label: string }[];
+  minimal?: boolean;
 }
 
 interface SlideSlot {
@@ -74,6 +75,7 @@ export function CinemaBannerHero({
   theme: _theme = "portal",
   rightBadge,
   stats,
+  minimal = false,
 }: CinemaBannerHeroProps) {
   void _theme;
   const heroRef = useRef<HTMLElement>(null);
@@ -214,7 +216,11 @@ export function CinemaBannerHero({
       ref={heroRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-[680px] sm:min-h-[660px] lg:h-[86svh] lg:min-h-[680px] lg:max-h-[900px] overflow-hidden bg-[#241E1A] flex flex-col justify-between gap-24 sm:gap-12"
+      className={`relative w-full overflow-hidden bg-[#241E1A] flex flex-col ${
+        minimal
+          ? "min-h-[560px] sm:min-h-[620px] lg:h-[78svh] lg:min-h-[620px] lg:max-h-[820px]"
+          : "min-h-[680px] sm:min-h-[660px] lg:h-[86svh] lg:min-h-[680px] lg:max-h-[900px] justify-between gap-24 sm:gap-12"
+      }`}
     >
       {/* FULL-SIZE CRISP KEN BURNS + SCROLL/MOUSE PARALLAX BACKDROP */}
       <motion.div
@@ -251,6 +257,7 @@ export function CinemaBannerHero({
       </motion.div>
 
       {/* Top Photographic Pill + Compact Controls (Center Architectural Frame Open!) */}
+      {!minimal && (
       <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 flex flex-wrap items-center justify-between gap-3">
         <AnimatePresence mode="wait">
           <motion.div
@@ -306,6 +313,7 @@ export function CinemaBannerHero({
           </div>
         </div>
       </div>
+      )}
 
       {/* Bottom Transparent Frosted-Glass Architectural Overlay */}
       <motion.div
@@ -313,11 +321,21 @@ export function CinemaBannerHero({
         initial={reducedMotion ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: LUXURY_EASE }}
-        className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-5 sm:pb-8"
+        className={
+          minimal
+            ? "relative z-20 flex flex-1 items-end justify-end max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 sm:pb-16 lg:pb-20"
+            : "relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-5 sm:pb-8"
+        }
       >
-        <div className="relative overflow-hidden rounded-2xl bg-black/30 backdrop-blur-md border border-white/18 p-5 sm:p-6 lg:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.35)] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div
+          className={
+            minimal
+              ? "relative w-full grid grid-cols-1 justify-items-end"
+              : "relative overflow-hidden rounded-2xl bg-black/30 backdrop-blur-md border border-white/18 p-5 sm:p-6 lg:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.35)] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
+          }
+        >
           {/* Animated Slide Timer Progress Line Along Top Border */}
-          {playing && slides.length > 1 && !reducedMotion && (
+          {!minimal && playing && slides.length > 1 && !reducedMotion && (
             <motion.span
               key={`hero-bar-${activeSlot.seq}`}
               initial={{ scaleX: 0 }}
@@ -328,31 +346,63 @@ export function CinemaBannerHero({
             />
           )}
 
-          <div className="lg:col-span-8 space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E6C46D]">
-                {eyebrow}
-              </span>
-              {scriptAccent && (
-                <span className="text-[11px] uppercase tracking-[0.14em] text-white/75 font-medium border-l border-white/25 pl-2.5">
-                  {scriptAccent}
+          <div
+            className={
+              minimal
+                ? "w-full max-w-[36rem] space-y-4 text-right"
+                : "lg:col-span-8 space-y-2.5"
+            }
+          >
+            {!minimal && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E6C46D]">
+                  {eyebrow}
                 </span>
-              )}
-            </div>
+                {scriptAccent && (
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-white/75 font-medium border-l border-white/25 pl-2.5">
+                    {scriptAccent}
+                  </span>
+                )}
+              </div>
+            )}
 
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.5rem] font-semibold leading-[1.15] text-white">
-              {headline}
-            </h1>
+            {minimal ? (
+              <motion.h1
+                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.08, ease: LUXURY_EASE }}
+                className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold leading-[1.1] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]"
+              >
+                {headline}
+              </motion.h1>
+            ) : (
+              <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.5rem] font-semibold leading-[1.08] text-white">
+                {headline}
+              </h1>
+            )}
 
-            <div className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
-              {subheadline}
-            </div>
+            {!minimal && (
+              <div className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
+                {subheadline}
+              </div>
+            )}
 
-            <div className="pt-2 flex flex-wrap gap-2.5">{actions}</div>
+            {minimal ? (
+              <motion.div
+                initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.2, ease: LUXURY_EASE }}
+                className="flex flex-wrap justify-end gap-2.5 sm:gap-3"
+              >
+                {actions}
+              </motion.div>
+            ) : (
+              <div className="flex flex-wrap gap-3 pt-2">{actions}</div>
+            )}
           </div>
 
           {/* Right Thumb Strip + Live Metrics */}
-          <div className="lg:col-span-4 flex flex-col lg:items-end justify-between gap-3.5 border-t lg:border-t-0 lg:border-l border-white/15 pt-3.5 lg:pt-0 lg:pl-5">
+          {!minimal && <div className="lg:col-span-4 flex flex-col lg:items-end justify-between gap-3.5 border-t lg:border-t-0 lg:border-l border-white/15 pt-3.5 lg:pt-0 lg:pl-5">
             {stats && stats.length > 0 && (
               <div className="grid grid-cols-3 gap-2 w-full">
                 {stats.map((st) => (
@@ -407,7 +457,7 @@ export function CinemaBannerHero({
                 );
               })}
             </div>
-          </div>
+          </div>}
         </div>
       </motion.div>
     </section>

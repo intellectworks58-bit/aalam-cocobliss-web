@@ -4,34 +4,14 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
-  BatteryCharging,
-  Bike,
-  BookOpen,
-  Building2,
-  Car,
-  Compass,
   Download,
   Droplets,
   Dumbbell,
   Eye,
-  Film,
-  Fingerprint,
   Flower2,
-  Footprints,
-  HeartPulse,
-  Home,
-  Laptop,
   Leaf,
-  Lock,
   Mountain,
-  Shield,
-  Sparkles,
   Sun,
-  Trees,
-  Trophy,
-  Utensils,
-  Waves,
-  Wine,
 } from "lucide-react";
 import { AALAM_CONTENT, PROJECTS } from "@/data/projects";
 import { useAppModal } from "./AppContext";
@@ -46,8 +26,6 @@ import {
   Reveal,
   ScrollProgressBar,
   SpotlightTiltCard,
-  StaggerGrid,
-  staggerItemVariant,
 } from "./MotionPrimitives";
 import { BrochureDownloadShelf } from "./BrochureDownloadShelf";
 import { EnquirySection } from "./EnquirySection";
@@ -80,32 +58,66 @@ const AALAM_SLIDES: CinemaSlide[] = [
   },
 ];
 
-const SIGNATURE_ICONS = [
-  Home,
-  Waves,
-  Sun,
-  Sparkles,
-  HeartPulse,
-  Utensils,
-  BookOpen,
-  Flower2,
-  Car,
-  BatteryCharging,
-];
-
-const RECREATION_ICONS = [
-  Trophy,
-  Sparkles,
-  Trophy,
-  Trophy,
-  Wine,
-  Bike,
-  Compass,
-  Footprints,
-  Film,
-  Sparkles,
-  Trees,
-];
+const AMENITY_GALLERY = {
+  signature: [
+    {
+      image: "/images/banners/aalam-valley-mist.jpg",
+      alt: "Green Western Ghats valley around AALAM",
+      eyebrow: "WESTERN GHATS",
+      title: "A 33-acre valley sanctuary",
+    },
+    {
+      image: "/images/banners/aalam-courtyard-villa.jpg",
+      alt: "AALAM courtyard villa and private pool",
+      eyebrow: "PRIVATE RESIDENCES",
+      title: "Courtyard villas",
+    },
+    {
+      image: "/images/aalam/crops/wellness-yoga.jpg",
+      alt: "Wellness and yoga experiences at AALAM",
+      eyebrow: "WELLNESS",
+      title: "Yoga pavilion & spa",
+    },
+    {
+      image: "/images/aalam/crops/terrace-club.jpg",
+      alt: "AALAM terrace club surrounded by greenery",
+      eyebrow: "GATHER",
+      title: "Terrace club",
+    },
+    {
+      image: "/images/aalam/crops/banyan-swing.jpg",
+      alt: "Children playing beneath a banyan tree at AALAM",
+      eyebrow: "FAMILY MOMENTS",
+      title: "Banyan tree swing",
+    },
+  ],
+  recreation: [
+    {
+      image: "/images/aalam/crops/banyan-swing.jpg",
+      alt: "Children enjoying an outdoor play area beneath a banyan tree",
+      eyebrow: "PLAY",
+      title: "Banyan swing & play",
+    },
+    {
+      image: "/images/aalam/crops/eco-collage.jpg",
+      alt: "Eco-friendly living and silent e-buggies at AALAM",
+      eyebrow: "ECO-LIVING",
+      title: "Move gently through nature",
+    },
+    {
+      image: "/images/aalam/crops/master-aerial.jpg",
+      alt: "Aerial view of AALAM's planned community",
+      eyebrow: "OPEN SPACES",
+      title: "Tree-lined avenues",
+    },
+    {
+      image: "/images/aalam/crops/ghats-artwork.jpg",
+      alt: "Illustrated Western Ghats landscape around AALAM",
+      eyebrow: "NATURE",
+      title: "Footpaths & hill escapes",
+    },
+  ],
+};
 
 export function AalamView() {
   const { openBrochure, openEnquiry } = useAppModal();
@@ -120,6 +132,7 @@ export function AalamView() {
       {/* 1. COMPACT FULL-SIZE ANIMATED HERO BANNER */}
       <CinemaBannerHero
         theme="aalam"
+        minimal
         slides={AALAM_SLIDES}
         eyebrow="33 Acres · Resorts & Villas · Wellness Retreat"
         scriptAccent="Wellness Retreat"
@@ -372,13 +385,14 @@ export function AalamView() {
                 }
               />
               <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
-                Curated Amenities &amp; Outdoor Life
+                Signature Spaces &amp; Outdoor Life
               </h2>
             </div>
 
             <div className="inline-flex p-1.5 rounded-full bg-[#F7F7F8] border border-[#E5E7EB] self-start">
               <button
                 type="button"
+                aria-pressed={amenityTab === "signature"}
                 onClick={() => setAmenityTab("signature")}
                 className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
                   amenityTab === "signature"
@@ -386,10 +400,11 @@ export function AalamView() {
                     : "text-[#6B7280] hover:text-[#141414]"
                 }`}
               >
-                Signature Amenities (10)
+                Signature Spaces
               </button>
               <button
                 type="button"
+                aria-pressed={amenityTab === "recreation"}
                 onClick={() => setAmenityTab("recreation")}
                 className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
                   amenityTab === "recreation"
@@ -397,79 +412,61 @@ export function AalamView() {
                     : "text-[#6B7280] hover:text-[#141414]"
                 }`}
               >
-                Recreational &amp; Sports (11)
+                Outdoor &amp; Recreation
               </button>
             </div>
           </div>
 
           <AnimatePresence mode="wait">
-            {amenityTab === "signature" ? (
-              <motion.div
-                key="sig-grid"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: LUXURY_EASE }}
-              >
-                <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                  {AALAM_CONTENT.signatureAmenities.map((item, idx) => {
-                    const Icon = SIGNATURE_ICONS[idx % SIGNATURE_ICONS.length];
-                    return (
-                      <motion.div key={item.title} variants={staggerItemVariant}>
-                        <SpotlightTiltCard className="h-full rounded-2xl bg-[#F7F7F8] border border-[#E5E7EB] p-5 space-y-2.5">
-                          <div className="w-10 h-10 rounded-xl bg-white border border-[#E5E7EB] text-[#141414] flex items-center justify-center">
-                            <Icon className="w-5 h-5" />
-                          </div>
-                          <h3 className="font-display text-base font-semibold text-[#141414]">
-                            {item.title}
-                          </h3>
-                          <p className="text-xs text-[#6B7280] leading-relaxed">
-                            {item.desc}
-                          </p>
-                        </SpotlightTiltCard>
-                      </motion.div>
-                    );
-                  })}
-                </StaggerGrid>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="rec-grid"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: LUXURY_EASE }}
-              >
-                <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {AALAM_CONTENT.recreationalFacilities.map((item, idx) => {
-                    const Icon =
-                      RECREATION_ICONS[idx % RECREATION_ICONS.length];
-                    return (
-                      <motion.div key={item.title} variants={staggerItemVariant}>
-                        <SpotlightTiltCard className="h-full rounded-2xl bg-[#F7F7F8] border border-[#E5E7EB] p-5 space-y-2.5">
-                          <div className="w-10 h-10 rounded-xl bg-white border border-[#E5E7EB] text-[#141414] flex items-center justify-center">
-                            <Icon className="w-5 h-5" />
-                          </div>
-                          <h3 className="font-display text-base font-semibold text-[#141414]">
-                            {item.title}
-                          </h3>
-                          <p className="text-xs text-[#6B7280] leading-relaxed">
-                            {item.desc}
-                          </p>
-                        </SpotlightTiltCard>
-                      </motion.div>
-                    );
-                  })}
-                </StaggerGrid>
-              </motion.div>
-            )}
+            <motion.div
+              key={amenityTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.35, ease: LUXURY_EASE }}
+              className={`grid grid-cols-2 gap-3 sm:gap-4 ${
+                amenityTab === "signature"
+                  ? "md:grid-cols-3 lg:grid-cols-5"
+                  : "md:grid-cols-2 lg:grid-cols-4"
+              }`}
+            >
+              {AMENITY_GALLERY[amenityTab].map((item, index) => (
+                <motion.article
+                  key={item.title}
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                  className={`group relative isolate h-52 overflow-hidden rounded-2xl bg-[#173A30] shadow-[0_12px_32px_rgba(17,24,39,0.12)] sm:h-60 lg:h-64 ${
+                    amenityTab === "signature" && index === 4
+                      ? "col-span-2 md:col-span-1"
+                      : ""
+                  }`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/78 via-black/10 to-transparent" />
+                  <div className="absolute inset-x-4 bottom-4 text-white sm:inset-x-5 sm:bottom-5">
+                    <span className="block text-[9px] uppercase tracking-[0.18em] text-white/75 font-semibold">
+                      {item.eyebrow}
+                    </span>
+                    <h3 className="mt-1 font-display text-sm sm:text-base font-semibold leading-snug">
+                      {item.title}
+                    </h3>
+                  </div>
+                </motion.article>
+              ))}
+            </motion.div>
           </AnimatePresence>
         </div>
       </section>
 
-      {/* 8. HEALTH, ECO-LIVING & SECURITY / FUNCTIONAL SPACES (CLEAN WHITE & LIGHT GRAY) */}
+      {/* 8. HEALTH & ECO-LIVING */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#E5E7EB] bg-[#F7F7F8] text-[#141414]">
-        <div className="max-w-7xl mx-auto space-y-12">
+        <div className="max-w-7xl mx-auto space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <Reveal className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-md bg-white">
@@ -524,81 +521,6 @@ export function AalamView() {
             </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <Reveal className="lg:col-span-6 rounded-2xl bg-white border border-[#E5E7EB] p-6 space-y-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <div className="space-y-1.5">
-                  <OrnamentalRibbonHeader title="Security & Privacy" />
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#141414]">
-                    Privacy Is a Promise
-                  </h3>
-                </div>
-                <Shield className="w-6 h-6 text-[#6B7280]" />
-              </div>
-
-              <img
-                src="/images/aalam/crops/security-collage.jpg"
-                alt="Aalam Security Gate, CCTV, and Biometric Access"
-                className="w-full h-48 object-cover rounded-xl border border-[#E5E7EB]"
-              />
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {AALAM_CONTENT.securityPromises.map((sec, idx) => {
-                  const Icon = idx === 3 ? Fingerprint : Lock;
-                  return (
-                    <div
-                      key={sec.title}
-                      className="rounded-xl bg-[#F7F7F8] p-3.5 space-y-1 border border-[#E5E7EB]"
-                    >
-                      <div className="flex items-center gap-2 text-[#141414] font-semibold text-sm">
-                        <Icon className="w-4 h-4 shrink-0" />
-                        <span>{sec.title}</span>
-                      </div>
-                      <p className="text-xs text-[#6B7280]">{sec.desc}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </Reveal>
-
-            <Reveal
-              delay={0.08}
-              className="lg:col-span-6 rounded-2xl bg-white border border-[#E5E7EB] p-6 space-y-5 shadow-sm"
-            >
-              <div className="space-y-1.5">
-                <OrnamentalRibbonHeader title="Functional Spaces" />
-                <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#141414]">
-                  Gather, Work &amp; Celebrate
-                </h3>
-              </div>
-
-              <img
-                src="/images/aalam/crops/master-aerial.jpg"
-                alt="Aalam 33-acre Villa Master Community"
-                className="w-full h-48 object-cover rounded-xl border border-[#E5E7EB]"
-              />
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {AALAM_CONTENT.functionalSpaces.map((fn, idx) => {
-                  const Icon = idx === 2 ? Laptop : Building2;
-                  return (
-                    <div
-                      key={fn.title}
-                      className="rounded-xl bg-[#F7F7F8] p-3.5 space-y-1 border border-[#E5E7EB]"
-                    >
-                      <div className="flex items-center gap-2 text-[#141414] font-semibold text-sm">
-                        <Icon className="w-4 h-4 text-[#4B5563] shrink-0" />
-                        <span>{fn.title}</span>
-                      </div>
-                      <p className="text-xs text-[#6B7280] leading-relaxed">
-                        {fn.desc}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </Reveal>
-          </div>
         </div>
       </section>
 
