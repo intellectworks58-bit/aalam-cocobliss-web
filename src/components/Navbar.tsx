@@ -52,19 +52,8 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        {/* Brand Monogram */}
-        <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div
-            className={`w-10 h-10 rounded-full flex items-center justify-center border transition-colors ${
-              scrolled
-                ? isCoco
-                  ? "bg-[#295A36] border-[#D3A84C]/50 text-[#FFFCE8]"
-                  : "bg-[#7A1818] border-[#C79A3B]/50 text-[#FAF3E3]"
-                : "bg-white/15 backdrop-blur-md border-white/30 text-white"
-            }`}
-          >
-            <span className="font-monument font-bold text-lg">A</span>
-          </div>
+        {/* Brand Title */}
+        <Link href="/" className="flex items-center group shrink-0">
           <div className="leading-tight">
             <span
               className={`block font-monument text-sm sm:text-base font-bold tracking-[0.12em] transition-colors ${

@@ -68,26 +68,6 @@ async function persistEnquiry(record: StoredEnquiry): Promise<void> {
 
   existing.unshift(record);
   await writeFile(filePath, JSON.stringify(existing, null, 2), "utf8");
-
-  const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL?.trim();
-  if (webhookUrl) {
-    try {
-      const webhookRes = await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        redirect: "follow",
-        body: JSON.stringify({
-          ...record,
-          source: "Aalam & Coco Bliss Website",
-        }),
-      });
-      if (!webhookRes.ok) {
-        console.error(`Enquiry webhook returned ${webhookRes.status}`);
-      }
-    } catch (err) {
-      console.error("Enquiry webhook failed:", err);
-    }
-  }
 }
 
 export async function POST(req: Request) {

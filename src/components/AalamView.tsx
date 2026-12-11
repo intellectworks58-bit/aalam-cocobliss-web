@@ -470,11 +470,26 @@ export function AalamView() {
       </section>
 
       {/* 7. HEALTH, ECO-LIVING & SECURITY / FUNCTIONAL SPACES */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-[#C79A3B]/25">
-        <div className="max-w-7xl mx-auto space-y-12">
+      <section className="relative overflow-hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#C79A3B]/25 bg-[#EAE4D7] text-[#1E1A17]">
+        {/* Natural Mountain Sanctuary Backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <img
+            src="/images/banners/aalam-valley-mist.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center scale-105 blur-[3px]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6EE]/45 via-[#FAF6EE]/20 to-[#FAF6EE]/45" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <Reveal className="lg:col-span-5">
-              <div className="rounded-[1.75rem] overflow-hidden border-2 border-[#C79A3B]/45 shadow-xl bg-white">
+              <div className="rounded-2xl overflow-hidden border border-white/70 shadow-2xl bg-white/80 backdrop-blur-md">
                 <img
                   src="/images/aalam/crops/wellness-yoga.jpg"
                   alt="Aalam Wellness Spa and Yoga Pavilion"
@@ -484,23 +499,28 @@ export function AalamView() {
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-7 space-y-4">
-              <OrnamentalRibbonHeader title="Health & Wellness" theme="aalam" />
+              <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-white/70 shadow-sm">
+                <span aria-hidden="true" className="h-px w-5 bg-[#7A1818]" />
+                <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#7A1818]">
+                  Health &amp; Wellness
+                </span>
+              </div>
               <div className="grid grid-cols-1 gap-3.5">
                 {AALAM_CONTENT.wellnessFeatures.map((w, i) => {
                   const Icon = i === 0 ? Flower2 : i === 1 ? Sun : Dumbbell;
                   return (
                     <div
                       key={w.title}
-                      className="rounded-2xl bg-white border border-[#C79A3B]/35 p-4.5 flex items-start gap-4 shadow-sm"
+                      className="rounded-2xl bg-white/80 backdrop-blur-md border border-white/70 p-4.5 flex items-start gap-4 shadow-lg"
                     >
                       <div className="w-11 h-11 rounded-xl bg-[#7A1818]/10 text-[#7A1818] flex items-center justify-center shrink-0">
                         <Icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="font-display text-xl font-bold text-[#241E1A]">
+                        <h3 className="font-display text-xl font-semibold text-[#1E1A17]">
                           {w.title}
                         </h3>
-                        <p className="text-sm text-[#5C5248] mt-0.5 leading-relaxed">
+                        <p className="text-sm text-[#4A423A] mt-0.5 leading-relaxed">
                           {w.desc}
                         </p>
                       </div>
@@ -509,8 +529,8 @@ export function AalamView() {
                 })}
               </div>
 
-              <div className="rounded-2xl bg-[#243C28] text-[#FAF3E3] p-5 sm:p-6 space-y-3 shadow-lg">
-                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#E6C46D] flex items-center gap-2">
+              <div className="rounded-2xl bg-[#243C28]/88 backdrop-blur-md border border-white/25 text-[#FAF6EE] p-5 sm:p-6 space-y-3 shadow-lg">
+                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#E6C46D] flex items-center gap-2">
                   <Leaf className="w-4 h-4" />
                   <span>Eco-Friendly Living · Save Nature &amp; Live Nature</span>
                 </span>
@@ -527,24 +547,26 @@ export function AalamView() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <Reveal className="lg:col-span-6 rounded-[1.75rem] bg-white border border-[#C79A3B]/45 p-6 space-y-5 shadow-md">
+            <Reveal className="lg:col-span-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/70 p-6 space-y-5 shadow-xl">
               <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                  <OrnamentalRibbonHeader
-                    title="Security & Privacy"
-                    theme="aalam"
-                  />
-                  <h3 className="font-display text-2xl font-bold text-[#241E1A]">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-3">
+                    <span aria-hidden="true" className="h-px w-6 bg-[#7A1818]" />
+                    <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#7A1818]">
+                      Security &amp; Privacy
+                    </span>
+                  </div>
+                  <h3 className="font-display text-2xl font-semibold text-[#1E1A17]">
                     Privacy Is a Promise
                   </h3>
                 </div>
-                <Shield className="w-7 h-7 text-[#7A1818]" />
+                <Shield className="w-6 h-6 text-[#7A1818]" />
               </div>
 
               <img
                 src="/images/aalam/crops/security-collage.jpg"
                 alt="Aalam Security Gate, CCTV, and Biometric Access"
-                className="w-full h-48 object-cover rounded-2xl border border-black/10"
+                className="w-full h-48 object-cover rounded-xl border border-black/10"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -553,13 +575,13 @@ export function AalamView() {
                   return (
                     <div
                       key={sec.title}
-                      className="rounded-xl bg-[#FAF3E3] p-3.5 space-y-1 border border-[#C79A3B]/25"
+                      className="rounded-xl bg-white/70 p-3.5 space-y-1 border border-[#C79A3B]/25"
                     >
                       <div className="flex items-center gap-2 text-[#7A1818] font-semibold text-sm">
                         <Icon className="w-4 h-4 shrink-0" />
                         <span>{sec.title}</span>
                       </div>
-                      <p className="text-xs text-[#5C5248]">{sec.desc}</p>
+                      <p className="text-xs text-[#4A423A]">{sec.desc}</p>
                     </div>
                   );
                 })}
@@ -568,11 +590,16 @@ export function AalamView() {
 
             <Reveal
               delay={0.08}
-              className="lg:col-span-6 rounded-[1.75rem] bg-white border border-[#C79A3B]/45 p-6 space-y-5 shadow-md"
+              className="lg:col-span-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/70 p-6 space-y-5 shadow-xl"
             >
-              <div className="space-y-1">
-                <OrnamentalRibbonHeader title="Functional Spaces" theme="aalam" />
-                <h3 className="font-display text-2xl font-bold text-[#241E1A]">
+              <div className="space-y-1.5">
+                <div className="inline-flex items-center gap-3">
+                  <span aria-hidden="true" className="h-px w-6 bg-[#7A1818]" />
+                  <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#7A1818]">
+                    Functional Spaces
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl font-semibold text-[#1E1A17]">
                   Gather, Work &amp; Celebrate
                 </h3>
               </div>
@@ -580,7 +607,7 @@ export function AalamView() {
               <img
                 src="/images/aalam/crops/master-aerial.jpg"
                 alt="Aalam 33-acre Villa Master Community"
-                className="w-full h-48 object-cover rounded-2xl border border-black/10"
+                className="w-full h-48 object-cover rounded-xl border border-black/10"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -589,13 +616,13 @@ export function AalamView() {
                   return (
                     <div
                       key={fn.title}
-                      className="rounded-xl bg-[#FAF3E3] p-3.5 space-y-1 border border-[#C79A3B]/25"
+                      className="rounded-xl bg-white/70 p-3.5 space-y-1 border border-[#C79A3B]/25"
                     >
-                      <div className="flex items-center gap-2 text-[#241E1A] font-semibold text-sm">
+                      <div className="flex items-center gap-2 text-[#1E1A17] font-semibold text-sm">
                         <Icon className="w-4 h-4 text-[#7A1818] shrink-0" />
                         <span>{fn.title}</span>
                       </div>
-                      <p className="text-xs text-[#5C5248] leading-relaxed">
+                      <p className="text-xs text-[#4A423A] leading-relaxed">
                         {fn.desc}
                       </p>
                     </div>

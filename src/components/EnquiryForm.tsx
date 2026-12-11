@@ -14,6 +14,7 @@ import {
   User,
 } from "lucide-react";
 import type { EnquiryProjectChoice } from "@/app/api/enquiry/route";
+import { submitLead } from "@/lib/submitLead";
 import { PROJECTS } from "@/data/projects";
 
 const POPULAR_CITIES = [
@@ -75,6 +76,16 @@ export function EnquiryForm({
       if (!res.ok || !data.ok) {
         setError(data.error ?? "Please verify all fields and try again.");
       } else {
+        await submitLead({
+          id: data.id,
+          name,
+          phone,
+          city,
+          project,
+          plotInterest,
+          notes,
+          source: "Website Enquiry",
+        });
         setSuccess({
           id: data.id,
           createdAt: data.createdAt,

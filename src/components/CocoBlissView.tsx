@@ -16,7 +16,6 @@ import {
   MapPin,
   Palmtree,
   Smartphone,
-  Sparkles,
   Sun,
   Trophy,
   Waves,
@@ -30,7 +29,6 @@ import {
   EditorialMarquee,
   FullBleedAnimatedBackdrop,
   LUXURY_EASE,
-  OrnamentalRibbonHeader,
   Reveal,
   ScrollProgressBar,
   SpotlightTiltCard,
@@ -339,20 +337,37 @@ export function CocoBlissView() {
       <SitePanoramaGallery accent="coco-bliss" />
 
       {/* 6. 12 NUMBERED AMENITIES & SECURITY */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-10">
+      <section className="relative overflow-hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#EAE4D7] text-[#1E1A17]">
+        {/* Natural Western Ghats & Palm Backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <img
+            src="/images/banners/aalam-valley-mist.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center scale-105 blur-[3px]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FCF9F0]/45 via-[#FCF9F0]/20 to-[#FCF9F0]/45" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <OrnamentalRibbonHeader
-                title="Numbered Amenities & Lifestyle"
-                theme="coco-bliss"
-              />
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#563826]">
+            <div className="space-y-2 bg-white/75 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-white/70 shadow-sm">
+              <div className="inline-flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-[#295A36]" />
+                <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#295A36]">
+                  Numbered Amenities &amp; Lifestyle
+                </span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#1E1A17]">
                 Amenities Across Every Mood
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 bg-[#F7F1D5] p-1.5 rounded-full border border-[#D3A84C]/40">
+            <div className="flex flex-wrap gap-1.5 bg-white/80 backdrop-blur-md p-1.5 rounded-full border border-white/70 shadow-sm">
               {COCO_BLISS_CONTENT.amenityGroups.map((grp, idx) => (
                 <button
                   key={grp.category}
@@ -361,7 +376,7 @@ export function CocoBlissView() {
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
                     selectedAmenityGroupIdx === idx
                       ? "bg-[#295A36] text-white shadow"
-                      : "text-[#563826] hover:text-[#241E1A]"
+                      : "text-[#4A423A] hover:text-[#1E1A17]"
                   }`}
                 >
                   {grp.category}
@@ -393,8 +408,7 @@ export function CocoBlissView() {
                 return (
                   <SpotlightTiltCard
                     key={`${am.num}-${am.title}`}
-                    glowColor="rgba(41, 90, 54, 0.18)"
-                    className="rounded-2xl bg-white border border-[#D3A84C]/40 p-5 space-y-2.5 shadow-sm"
+                    className="rounded-2xl bg-white/80 hover:bg-white/90 backdrop-blur-md border border-white/70 p-5 space-y-2.5 shadow-lg"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-sans tabular-nums text-2xl font-semibold text-[#B65234]">
@@ -404,10 +418,10 @@ export function CocoBlissView() {
                         <Icon className="w-5 h-5" />
                       </div>
                     </div>
-                    <h3 className="font-display text-xl font-bold text-[#563826]">
+                    <h3 className="font-display text-xl font-semibold text-[#1E1A17]">
                       {am.title}
                     </h3>
-                    <p className="text-sm text-[#5C5248] leading-relaxed">
+                    <p className="text-sm text-[#4A423A] leading-relaxed">
                       {am.desc}
                     </p>
                   </SpotlightTiltCard>
@@ -417,46 +431,45 @@ export function CocoBlissView() {
           </AnimatePresence>
 
           <Reveal>
-            <div className="rounded-[1.75rem] bg-[#F7F1D5] border border-[#D3A84C]/45 p-6 space-y-5">
+            <div className="rounded-2xl bg-white/80 backdrop-blur-md border border-white/70 p-6 space-y-5 shadow-lg">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#295A36]">
+                  <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#295A36]">
                     Manicured Gardens &amp; Outdoor Sports
                   </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#563826] mt-0.5">
+                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E1A17] mt-0.5">
                     Turf Court, Children&apos;s Play Park &amp; Avenues
                   </h3>
                 </div>
-                <Sparkles className="w-6 h-6 text-[#B65234]" />
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <img
                   src="/images/coco-bliss/crops/turf-court.jpg"
                   alt="Coco Bliss Aerial Turf Court"
-                  className="rounded-2xl h-40 w-full object-cover shadow"
+                  className="rounded-xl h-40 w-full object-cover border border-black/10 shadow"
                 />
                 <img
                   src="/images/coco-bliss/crops/manicured-lawn.jpg"
                   alt="Manicured Gardens and Gazebo"
-                  className="rounded-2xl h-40 w-full object-cover shadow"
+                  className="rounded-xl h-40 w-full object-cover border border-black/10 shadow"
                 />
                 <img
                   src="/images/coco-bliss/crops/play-area.jpg"
                   alt="Children Play Zone"
-                  className="rounded-2xl h-40 w-full object-cover shadow"
+                  className="rounded-xl h-40 w-full object-cover border border-black/10 shadow"
                 />
                 <img
                   src="/images/coco-bliss/crops/kids-park.jpg"
                   alt="Landscaped Play Park"
-                  className="rounded-2xl h-40 w-full object-cover shadow"
+                  className="rounded-xl h-40 w-full object-cover border border-black/10 shadow"
                 />
               </div>
             </div>
           </Reveal>
 
           <Reveal>
-            <div className="rounded-[1.75rem] bg-[#563826] text-[#FFFCE8] p-6 sm:p-8 space-y-6 shadow-xl">
+            <div className="rounded-2xl bg-[#243C28]/88 backdrop-blur-md border border-white/25 text-[#FFFCE8] p-6 sm:p-8 space-y-6 shadow-xl">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#E6C46D]">
