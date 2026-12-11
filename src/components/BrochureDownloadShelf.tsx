@@ -30,7 +30,7 @@ export function BrochureDownloadShelf({
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div className="space-y-2 max-w-2xl">
             <OrnamentalRibbonHeader title="Official Project Brochures" />
-            <h2 className="font-display text-xl sm:text-3xl font-semibold text-[#141414]">
+            <h2 className="font-display text-[22px] font-semibold text-[#141414]">
               Brochures &amp; Downloads
             </h2>
             <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
@@ -80,12 +80,12 @@ export function BrochureDownloadShelf({
                         <span className="uppercase tracking-[0.14em]">
                           {p.location}
                         </span>
-                        <span className="font-mono text-[#4B5563]">
+                        <span className="font-sans tabular-nums text-[#4B5563]">
                           {p.reraOrWebsite}
                         </span>
                       </div>
 
-                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#141414]">
+                      <h3 className="font-display text-[22px] font-semibold text-[#141414]">
                         {p.name} — {p.tagline}
                       </h3>
 

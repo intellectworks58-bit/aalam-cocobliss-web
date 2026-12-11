@@ -42,7 +42,7 @@ export function Footer() {
               <span className="block text-[11px] uppercase tracking-[0.18em] font-medium text-[#6B7280]">
                 Anaikatti · Western Ghats
               </span>
-              <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#141414]">
+              <h2 className="font-display text-[22px] font-semibold text-[#141414]">
                 AALAM &amp; Coco Bliss
               </h2>
             </div>
@@ -56,7 +56,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
+            <h3 className="text-[11px] leading-snug uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
               Communities
             </h3>
             <ul className="space-y-2.5 text-sm text-[#4B5563]">
@@ -89,7 +89,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 space-y-3.5">
-            <h3 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
+            <h3 className="text-[11px] leading-snug uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
               Official Brochures &amp; Credentials
             </h3>
             <div className="flex flex-wrap gap-2">

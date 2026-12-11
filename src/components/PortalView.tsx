@@ -66,65 +66,170 @@ const PORTAL_SLIDES: CinemaSlide[] = [
 
 const PORTAL_SHOWCASE_CATEGORIES: SpotlightCategory[] = [
   {
-    id: "destinations",
-    label: "Destinations",
+    id: "western-ghats",
+    label: "Western Ghats",
     items: [
       {
         image: "/images/banners/aalam-valley-mist.jpg",
         alt: "Anaikatti Emerald River Valley",
-        label: "33 verdant acres encircled by Western Ghats hills",
+        title: "Anaikatti Valley",
+        label: "A green valley framed by the Western Ghats",
       },
       {
         image: "/images/banners/aalam-gateway-hero.jpg",
         alt: "AALAM Stone & Terracotta Archway",
-        label: "Monumental laterite gateway in Anaikatti",
+        title: "The Anaikatti Gateway",
+        label: "Laterite and terracotta architecture",
       },
       {
         image: "/images/banners/aalam-sanctuary-mist-bowl.jpg",
         alt: "Misty Mountain Terraced Plots",
-        label: "Morning mist drifting across terraced avenues",
+        title: "Misty Hillside",
+        label: "Morning mist across the sanctuary landscape",
       },
     ],
   },
   {
-    id: "residences",
-    label: "Residences",
+    id: "aalam",
+    label: "AALAM Retreat",
     items: [
       {
-        image: "/images/banners/aalam-courtyard-villa.jpg",
-        alt: "AALAM Plunge Pool Courtyard Villa",
-        label: "Private courtyard plunge pool villa residences",
+        image: "/images/banners/aalam-gateway-hero.jpg",
+        alt: "AALAM Laterite and Terracotta Gateway",
+        title: "AALAM Grand Gateway",
+        label: "Welcome to the 33-acre retreat",
       },
       {
-        image: "/images/banners/coco-luxury-villa.jpg",
-        alt: "Coco Bliss Courtyard Luxury Villa",
-        label: "Two-story EcoSerenity terracotta villas",
+        image: "/images/banners/aalam-valley-mist.jpg",
+        alt: "AALAM valley and Western Ghats landscape",
+        title: "A Valley Sanctuary",
+        label: "Nature-led living in Anaikatti",
       },
       {
         image: "/images/banners/aalam-terrace-twilight.jpg",
         alt: "AALAM Terracotta Pavilion at Dusk",
-        label: "Arched laterite pavilions with managed rentals",
+        title: "Terracotta Pavilion",
+        label: "A quiet retreat framed by evening hills",
       },
     ],
   },
   {
-    id: "lifestyle",
-    label: "Family-First",
+    id: "coco-bliss",
+    label: "Coco Bliss",
     items: [
       {
+        image: "/images/banners/coco-gate-palms.jpg",
+        alt: "Coco Bliss Palm-Lined Entrance",
+        title: "Palm Avenue",
+        label: "The entrance to Coco Bliss EcoSerenity",
+      },
+      {
         image: "/images/banners/coco-clubhouse-twilight.jpg",
-        alt: "Coco Bliss Clubhouse Sanctuary",
-        label: "Terracotta clubhouse for spa & social calm",
+        alt: "Coco Bliss Terracotta Clubhouse at Twilight",
+        title: "The Clubhouse",
+        label: "A gathering place for wellness and leisure",
       },
       {
         image: "/images/banners/coco-pool-sanctuary.jpg",
-        alt: "Teak-Decked Swimming Pool",
-        label: "Resort pool deck surrounded by coconut palms",
+        alt: "Coco Bliss Teak-Decked Swimming Pool",
+        title: "Poolside Calm",
+        label: "A pool deck among tropical palms",
+      },
+    ],
+  },
+  {
+    id: "villas",
+    label: "Villas",
+    items: [
+      {
+        image: "/images/banners/aalam-courtyard-villa.jpg",
+        alt: "AALAM Plunge Pool Courtyard Villa",
+        title: "AALAM Courtyard Villa",
+        label: "Private villa living with a courtyard pool",
       },
       {
-        image: "/images/banners/coco-gate-palms.jpg",
-        alt: "Coco Bliss Palm Avenue Entrance",
-        label: "RERA-registered gated family community",
+        image: "/images/banners/coco-luxury-villa.jpg",
+        alt: "Coco Bliss EcoSerenity Courtyard Villa",
+        title: "Coco Bliss Villa",
+        label: "A two-storey home among tropical greens",
+      },
+      {
+        image: "/images/coco-bliss/crops/villa-pergola.jpg",
+        alt: "Coco Bliss shaded villa pergola",
+        title: "A Shaded Veranda",
+        label: "An outdoor living space beneath the palms",
+      },
+    ],
+  },
+  {
+    id: "wellness",
+    label: "Wellness",
+    items: [
+      {
+        image: "/images/aalam/crops/wellness-yoga.jpg",
+        alt: "AALAM wellness and yoga space",
+        title: "Wellness at AALAM",
+        label: "Spaces for movement and mindful rest",
+      },
+      {
+        image: "/images/banners/coco-pool-sanctuary.jpg",
+        alt: "Coco Bliss swimming pool surrounded by palms",
+        title: "Poolside Reset",
+        label: "Slow afternoons beside the water",
+      },
+      {
+        image: "/images/aalam/crops/banyan-swing.jpg",
+        alt: "Banyan swing beneath the trees at AALAM",
+        title: "Under the Banyan",
+        label: "A quiet place to pause in the shade",
+      },
+    ],
+  },
+  {
+    id: "family-living",
+    label: "Family Living",
+    items: [
+      {
+        image: "/images/banners/coco-clubhouse-twilight.jpg",
+        alt: "Coco Bliss clubhouse surrounded by greenery",
+        title: "Time Together",
+        label: "Clubhouse spaces for family gatherings",
+      },
+      {
+        image: "/images/coco-bliss/crops/kids-park.jpg",
+        alt: "Coco Bliss landscaped children’s play park",
+        title: "Room to Play",
+        label: "A landscaped play area for younger residents",
+      },
+      {
+        image: "/images/banners/aalam-courtyard-villa.jpg",
+        alt: "AALAM family courtyard villa",
+        title: "A Family Retreat",
+        label: "Private villa stays in the Anaikatti hills",
+      },
+    ],
+  },
+  {
+    id: "outdoor-life",
+    label: "Outdoor Life",
+    items: [
+      {
+        image: "/images/coco-bliss/crops/turf-court.jpg",
+        alt: "Coco Bliss outdoor turf court",
+        title: "Turf Court",
+        label: "Space for sports and friendly matches",
+      },
+      {
+        image: "/images/coco-bliss/crops/manicured-lawn.jpg",
+        alt: "Coco Bliss manicured lawn and garden",
+        title: "Garden Avenues",
+        label: "Landscaped greens throughout the community",
+      },
+      {
+        image: "/images/banners/aalam-valley-mist.jpg",
+        alt: "Green hills surrounding the AALAM retreat",
+        title: "Into the Hills",
+        label: "A Western Ghats setting for outdoor days",
       },
     ],
   },
@@ -262,8 +367,8 @@ export function PortalView() {
 
       {/* 2. SIGNATURE 3-CARD CENTERED SPOTLIGHT CAROUSEL */}
       <SpotlightShowcaseCarousel
-        title="Welcome to a new era of hill-sanctuary living"
-        subtitle="Step into Anaikatti's lush Western Ghats foothills, where nature, architectural craft, and multi-generational family living come together across two sister estates."
+        title="Two communities. One remarkable setting."
+        subtitle="Explore the Western Ghats landscape, AALAM's wellness retreat, and Coco Bliss's eco-conscious villa community."
         categories={PORTAL_SHOWCASE_CATEGORIES}
       />
 
@@ -273,7 +378,7 @@ export function PortalView() {
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2.5 max-w-2xl">
               <OrnamentalRibbonHeader title="Two Anaikatti Communities" />
-              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414] leading-tight">
+              <h2 className="font-display text-[22px] font-semibold text-[#141414] leading-tight">
                 Find the retreat that feels like yours
               </h2>
             </div>
@@ -295,7 +400,7 @@ export function PortalView() {
                   <span className="inline-flex rounded-full border border-white/30 bg-[#173A30]/55 px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E5D4A3]">
                     33 Acres · 147 Villa Plots
                   </span>
-                  <h3 className="mt-4 font-display text-2xl sm:text-3xl font-semibold leading-tight">
+                  <h3 className="mt-4 font-display text-[22px] font-semibold leading-tight">
                     AALAM
                     <span className="block text-[#E5D4A3]">Grow together.</span>
                   </h3>
@@ -325,7 +430,7 @@ export function PortalView() {
                   <span className="inline-flex rounded-full border border-white/30 bg-[#633C2D]/55 px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F0D7C6]">
                     151 RERA Plots · Anaikatti
                   </span>
-                  <h3 className="mt-4 font-display text-2xl sm:text-3xl font-semibold leading-tight">
+                  <h3 className="mt-4 font-display text-[22px] font-semibold leading-tight">
                     Coco Bliss
                     <span className="block text-[#F0D7C6]">Mindful living, redefined.</span>
                   </h3>
@@ -358,7 +463,7 @@ export function PortalView() {
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2.5">
               <OrnamentalRibbonHeader title="Why Anaikatti · Western Ghats Crown" />
-              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
+              <h2 className="font-display text-[22px] font-semibold text-[#141414]">
                 Nature, Sustainability &amp; Lasting Value
               </h2>
             </div>
@@ -418,7 +523,7 @@ export function PortalView() {
             <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6B7280]">
               AALAM &amp; Coco Bliss · Anaikatti
             </span>
-            <h2 className="font-display text-2xl font-semibold leading-tight text-[#141414] sm:text-4xl">
+            <h2 className="font-display text-[22px] font-semibold leading-tight text-[#141414]">
               Your path to a more considered life in the hills
             </h2>
             <p className="text-xs leading-relaxed text-[#6B7280] sm:text-sm">
@@ -458,7 +563,7 @@ export function PortalView() {
                     <span className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${theme.eyebrow}`}>
                       {experience.eyebrow}
                     </span>
-                    <h3 className="mt-5 max-w-[18rem] font-display text-2xl font-semibold leading-tight sm:text-[1.75rem]">
+                    <h3 className="mt-5 max-w-[18rem] font-display text-[22px] font-semibold leading-tight">
                       {experience.title}
                     </h3>
                     <p className={`mt-3 max-w-sm text-sm leading-relaxed ${theme.body}`}>

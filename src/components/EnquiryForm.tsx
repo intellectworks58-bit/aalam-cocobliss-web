@@ -160,7 +160,7 @@ export function EnquiryForm({
           <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] bg-[#F7F7F8] border border-[#E5E7EB] text-[#141414]">
             Enquiry Confirmed · {success.id}
           </span>
-          <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#141414]">
+          <h3 className="font-display text-[22px] font-semibold text-[#141414]">
             Thank You, {name}
           </h3>
           <p className="text-sm text-[#6B7280] max-w-md mx-auto">

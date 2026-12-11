@@ -299,7 +299,7 @@ export function CinemaBannerHero({
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[11px] font-mono px-1 tabular-nums">
+            <span className="text-[11px] font-sans px-1 tabular-nums">
               {index + 1}/{slides.length}
             </span>
             <button
@@ -371,12 +371,12 @@ export function CinemaBannerHero({
                 initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.08, ease: LUXURY_EASE }}
-                className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold leading-[1.1] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]"
+                className="font-display text-[22px] font-semibold leading-[1.1] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]"
               >
                 {headline}
               </motion.h1>
             ) : (
-              <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.5rem] font-semibold leading-[1.08] text-white">
+              <h1 className="font-display text-[22px] font-semibold leading-[1.08] text-white">
                 {headline}
               </h1>
             )}

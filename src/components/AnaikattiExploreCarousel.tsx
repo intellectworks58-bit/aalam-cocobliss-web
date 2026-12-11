@@ -91,7 +91,7 @@ export function AnaikattiExploreCarousel() {
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Centered Title & Subtitle */}
         <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-          <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414] leading-tight">
+          <h2 className="font-display text-[22px] font-semibold text-[#141414] leading-tight">
             Explore Around Anaikatti
           </h2>
           <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">

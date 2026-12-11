@@ -235,7 +235,7 @@ export function AalamView() {
               <Mountain className="w-4 h-4 text-[#141414]" />
               <span>The Western Ghats – Hidden Crown</span>
             </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414] leading-tight">
+            <h2 className="font-display text-[22px] font-semibold text-[#141414] leading-tight">
               Anaikatti Is Not Just a Location,{" "}
               <span className="text-[#6B7280]">It Is a Feeling.</span>
             </h2>
@@ -260,7 +260,7 @@ export function AalamView() {
         <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-7 space-y-5">
             <OrnamentalRibbonHeader title="Why we named AALAM?" />
-            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
+            <h2 className="font-display text-[22px] font-semibold text-[#141414]">
               One Root, Many Branches &amp; Generations
             </h2>
             <div className="space-y-2.5">
@@ -302,7 +302,7 @@ export function AalamView() {
                 True Passive Income
               </span>
             </div>
-            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
+            <h2 className="font-display text-[22px] font-semibold text-[#141414]">
               A Lifestyle That Pays You Back
             </h2>
             <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed">
@@ -384,7 +384,7 @@ export function AalamView() {
                     : "Recreational & Adventure Facilities"
                 }
               />
-              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
+              <h2 className="font-display text-[22px] font-semibold text-[#141414]">
                 Signature Spaces &amp; Outdoor Life
               </h2>
             </div>

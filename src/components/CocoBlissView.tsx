@@ -175,7 +175,7 @@ export function CocoBlissView() {
             <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#78806F]">
               Conscious Living · Coco Bliss
             </span>
-            <h2 className="font-display text-2xl font-semibold leading-tight text-[#141414] sm:text-4xl">
+            <h2 className="font-display text-[22px] font-semibold leading-tight text-[#141414]">
               A lighter footprint, naturally.
             </h2>
             <p className="text-xs leading-relaxed text-[#6B7280] sm:text-sm">
@@ -324,7 +324,7 @@ export function CocoBlissView() {
               <MapPin className="w-4 h-4 text-[#141414]" />
               <span>Why Anaikatti · Nature &amp; Investment</span>
             </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414] leading-tight">
+            <h2 className="font-display text-[22px] font-semibold text-[#141414] leading-tight">
               Nature&apos;s Masterpiece &amp; Smart Growth Value
             </h2>
             <div className="space-y-3 pt-1">
@@ -374,7 +374,7 @@ export function CocoBlissView() {
               <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
                 Crafted Spaces &amp; Rental Income
               </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
+              <h2 className="font-display text-[22px] font-semibold text-[#141414]">
                 Club House, Pool &amp; Courtyard Villas
               </h2>
             </div>
@@ -417,7 +417,7 @@ export function CocoBlissView() {
                 <span className="text-xs uppercase tracking-[0.18em] text-[#6B7280] font-semibold">
                   {activeShowcase.subtitle}
                 </span>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#141414]">
+                <h3 className="font-display text-[22px] font-semibold text-[#141414]">
                   {activeShowcase.title}
                 </h3>
                 <p className="text-sm text-[#6B7280] leading-relaxed">
@@ -451,7 +451,7 @@ export function CocoBlissView() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <OrnamentalRibbonHeader title="Numbered Amenities & Lifestyle" />
-              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
+              <h2 className="font-display text-[22px] font-semibold text-[#141414]">
                 Amenities Across Every Mood
               </h2>
             </div>
@@ -547,7 +547,7 @@ export function CocoBlissView() {
                 <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
                   Manicured Gardens &amp; Outdoor Sports
                 </span>
-                <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#141414] mt-0.5">
+                <h3 className="font-display text-[22px] font-semibold text-[#141414] mt-0.5">
                   Turf Court, Children&apos;s Play Park &amp; Avenues
                 </h3>
               </div>
@@ -584,7 +584,7 @@ export function CocoBlissView() {
                   <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#D1D5DB]">
                     Exclusive Privacy &amp; Advanced Security
                   </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white mt-0.5">
+                  <h3 className="font-display text-[22px] font-semibold text-white mt-0.5">
                     Smart Biometric &amp; OTP Access Control
                   </h3>
                 </div>

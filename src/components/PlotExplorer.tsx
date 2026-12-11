@@ -138,7 +138,7 @@ export function PlotExplorer({ projectId }: { projectId: ProjectId }) {
               <span>Official Brochure Survey Data · Interactive Explorer</span>
             </span>
 
-            <h2 className="font-monument text-3xl sm:text-5xl font-bold text-[#1E1C1A]">
+            <h2 className="font-monument text-[22px] font-bold text-[#1E1C1A]">
               {isAalam ? "Master Layout & 147 Villa Plots" : "Layout Map & 151 Villa Plots"}
             </h2>
             <p className="text-sm sm:text-base text-[#5A534C]">
@@ -306,7 +306,7 @@ export function PlotExplorer({ projectId }: { projectId: ProjectId }) {
                       Selected Specification · {activeSelection.subZone}
                     </span>
                     <div className="flex items-baseline gap-3 mt-0.5">
-                      <h3 className="font-display text-2xl font-bold text-white">
+                      <h3 className="font-display text-[22px] font-bold text-white">
                         {activeSelection.label}
                       </h3>
                       <span className="text-sm font-medium text-[#E6C46D]">
@@ -441,7 +441,7 @@ export function PlotExplorer({ projectId }: { projectId: ProjectId }) {
                   >
                     <ZoomOut className="w-4 h-4" />
                   </button>
-                  <span className="text-xs font-mono px-1.5 min-w-[44px] text-center">
+                  <span className="text-xs font-sans tabular-nums px-1.5 min-w-[44px] text-center">
                     {Math.round(mapZoom * 100)}%
                   </span>
                   <button

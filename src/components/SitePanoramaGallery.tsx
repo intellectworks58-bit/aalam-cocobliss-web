@@ -39,7 +39,7 @@ export function SitePanoramaGallery({
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2.5 max-w-2xl">
             <OrnamentalRibbonHeader title="On-Site Drone & Gateway Photography" />
-            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
+            <h2 className="font-display text-[22px] font-semibold text-[#141414]">
               Real Progress on Ground in Anaikatti
             </h2>
             <p className="text-sm text-[#6B7280]">
@@ -158,7 +158,7 @@ export function SitePanoramaGallery({
                 <span className="text-xs uppercase tracking-[0.2em] text-[#E6C46D] font-semibold">
                   {activePhoto.tag}
                 </span>
-                <p className="font-display text-xl sm:text-2xl font-bold">
+                <p className="font-display text-[22px] font-bold">
                   {activePhoto.title}
                 </p>
               </div>

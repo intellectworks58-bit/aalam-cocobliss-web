@@ -49,7 +49,7 @@ export function EnquiryModal() {
                   <Compass className="w-3.5 h-3.5" />
                   <span>Anaikatti Private Visit &amp; Plot Desk</span>
                 </div>
-                <h2 className="font-display text-xl sm:text-2xl font-semibold mt-1">
+                <h2 className="font-display text-[22px] font-semibold mt-1">
                   Request Project Dossier &amp; Visit
                 </h2>
               </div>

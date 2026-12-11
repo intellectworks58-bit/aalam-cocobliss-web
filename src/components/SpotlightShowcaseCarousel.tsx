@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { MapPin } from "lucide-react";
 import { LUXURY_EASE } from "./MotionPrimitives";
 
 export interface SpotlightCardItem {
   image: string;
   alt: string;
+  title: string;
   label: string;
 }
 
@@ -23,8 +24,6 @@ interface SpotlightShowcaseCarouselProps {
   categories: SpotlightCategory[];
 }
 
-const SLIDE_INTERVAL_MS = 5200;
-
 export function SpotlightShowcaseCarousel({
   title,
   subtitle,
@@ -32,186 +31,102 @@ export function SpotlightShowcaseCarousel({
 }: SpotlightShowcaseCarouselProps) {
   const reducedMotion = useReducedMotion();
   const [activeCatIdx, setActiveCatIdx] = useState(0);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-
   const activeCategory = categories[activeCatIdx] ?? categories[0];
-  const items = activeCategory?.items ?? [];
-  const total = items.length;
-  const safeIdx = activeIdx % Math.max(total, 1);
-  const current = items[safeIdx] ?? items[0];
-
-  useEffect(() => {
-    if (paused || reducedMotion || total <= 1) return;
-    const timer = setTimeout(() => {
-      setActiveIdx((i) => (i + 1) % total);
-    }, SLIDE_INTERVAL_MS);
-    return () => clearTimeout(timer);
-  }, [safeIdx, activeCatIdx, paused, reducedMotion, total]);
-
-  const handleCategoryChange = (idx: number) => {
-    setActiveCatIdx(idx);
-    setActiveIdx(0);
-  };
 
   return (
     <section
       id="explore"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      className="nav-scroll-target bg-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E5E7EB]"
+      className="nav-scroll-target border-b border-[#E5E7EB] bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
     >
-      <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
-        {/* Centered Header + Animated Underline Tabs */}
-        <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-          <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414] leading-tight">
+      <div className="mx-auto max-w-7xl space-y-8 sm:space-y-9">
+        <div className="mx-auto max-w-3xl space-y-2.5 text-center">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6B7280]">
+            AALAM &amp; Coco Bliss · Anaikatti
+          </span>
+          <h2 className="font-display text-[22px] font-semibold leading-tight text-[#141414]">
             {title}
           </h2>
-          <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
+          <p className="text-xs leading-relaxed text-[#6B7280] sm:text-sm">
             {subtitle}
           </p>
         </div>
 
         {categories.length > 0 && (
-          <div className="flex items-center justify-center gap-5 sm:gap-8 max-w-3xl mx-auto border-b border-[#E5E7EB] pb-3.5">
-            {categories.map((cat, idx) => {
+          <div
+            role="group"
+            aria-label="Filter the Anaikatti showcase"
+            className="flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible"
+          >
+            {categories.map((category, idx) => {
               const isActive = idx === activeCatIdx;
               return (
                 <button
-                  key={cat.id}
+                  key={category.id}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => handleCategoryChange(idx)}
-                  className={`relative pb-1 text-[11px] sm:text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                  onClick={() => setActiveCatIdx(idx)}
+                  className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 py-2 text-[10px] font-medium transition duration-300 sm:px-5 sm:text-xs ${
                     isActive
-                      ? "font-semibold text-[#141414]"
-                      : "font-medium text-[#9CA3AF] hover:text-[#4B5563]"
+                      ? "border-[#141414] bg-[#141414] text-white shadow-sm"
+                      : "border-[#D1D5DB] bg-white text-[#4B5563] hover:border-[#141414] hover:text-[#141414]"
                   }`}
                 >
-                  {cat.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="showcase-tab-underline"
-                      transition={{ duration: 0.25, ease: LUXURY_EASE }}
-                      className="absolute -bottom-[15px] left-0 right-0 h-[2px] bg-[#141414]"
-                    />
-                  )}
+                  {category.label}
                 </button>
               );
             })}
           </div>
         )}
 
-        {/* Balanced Editorial Gallery: Zero Empty Vertical Gaps */}
-        {current && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div className="lg:col-span-8 relative rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F7F7F8] aspect-[16/10] sm:aspect-[16/9] shadow-[0_18px_48px_rgba(17,24,39,0.10)]">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={current.image}
-                  src={current.image}
-                  alt={current.alt}
-                  initial={reducedMotion ? false : { opacity: 0.35, scale: 1.05 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={reducedMotion ? undefined : { opacity: 0.35 }}
-                  transition={{ duration: 0.65, ease: LUXURY_EASE }}
-                  className="w-full h-full object-cover"
-                />
-              </AnimatePresence>
+        {activeCategory && (
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeCategory.id}
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.4, ease: LUXURY_EASE }}
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
+            >
+              {activeCategory.items.slice(0, 3).map((item, idx) => (
+                <motion.article
+                  key={`${activeCategory.id}-${item.title}`}
+                  initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={reducedMotion ? undefined : { y: -4 }}
+                  transition={{ duration: 0.5, delay: idx * 0.08, ease: LUXURY_EASE }}
+                  className="group relative isolate h-[330px] overflow-hidden rounded-[1.35rem] bg-[#263126] shadow-[0_18px_46px_rgba(17,24,39,0.14)] sm:h-[360px] lg:h-[400px]"
+                >
+                  <motion.img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    initial={reducedMotion ? false : { scale: 1.045 }}
+                    animate={{ scale: 1 }}
+                    whileHover={reducedMotion ? undefined : { scale: 1.06 }}
+                    transition={{ duration: 0.85, ease: LUXURY_EASE }}
+                    className="absolute inset-0 -z-20 h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/10 to-black/5 transition-colors duration-500 group-hover:from-black/90"
+                  />
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent" />
-
-              <motion.div
-                key={`cap-${current.image}`}
-                initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, ease: LUXURY_EASE }}
-                className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md rounded-xl bg-white/95 backdrop-blur-sm border border-[#E5E7EB] px-4 py-3 shadow-sm"
-              >
-                <span className="block text-[10px] uppercase tracking-[0.18em] text-[#6B7280] font-semibold">
-                  {activeCategory.label} · 0{safeIdx + 1} / 0{total}
-                </span>
-                <p className="text-xs sm:text-sm font-medium text-[#141414] mt-0.5">
-                  {current.label}
-                </p>
-              </motion.div>
-            </div>
-
-            <div className="lg:col-span-4 flex flex-col justify-between gap-3 bg-[#F7F7F8] rounded-2xl border border-[#E5E7EB] p-3.5 sm:p-4">
-              <div className="flex-1 grid grid-cols-1 gap-2.5">
-                {items.map((item, idx) => {
-                  const selected = idx === safeIdx;
-                  return (
-                    <motion.button
-                      key={`${activeCategory.id}-${item.label}`}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setActiveIdx(idx)}
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.99 }}
-                      transition={{ duration: 0.2, ease: LUXURY_EASE }}
-                      className={`relative overflow-hidden w-full text-left rounded-xl p-3 border transition-all flex items-center gap-3.5 cursor-pointer ${
-                        selected
-                          ? "bg-white border-[#141414] shadow-sm"
-                          : "bg-white/60 border-[#E5E7EB] hover:bg-white"
-                      }`}
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-20 h-14 sm:w-24 sm:h-16 rounded-lg object-cover shrink-0 border border-[#E5E7EB]"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <span className="block text-[10px] uppercase tracking-[0.16em] text-[#6B7280] font-semibold">
-                          0{idx + 1}
-                        </span>
-                        <span className="block text-xs sm:text-sm font-medium text-[#141414] line-clamp-2">
-                          {item.label}
-                        </span>
-                      </div>
-                      {selected && !paused && !reducedMotion && (
-                        <motion.span
-                          key={`prog-${activeCatIdx}-${safeIdx}`}
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: SLIDE_INTERVAL_MS / 1000, ease: "linear" }}
-                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#141414] origin-left"
-                        />
-                      )}
-                    </motion.button>
-                  );
-                })}
-              </div>
-
-              {total > 1 && (
-                <div className="flex items-center justify-between pt-2 border-t border-[#E5E7EB]">
-                  <span className="text-xs font-medium text-[#6B7280]">
-                    {activeCategory.label} · 0{safeIdx + 1} of 0{total}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      aria-label="Previous showcase item"
-                      onClick={() => setActiveIdx((i) => (i - 1 + total) % total)}
-                      className="w-9 h-9 rounded-full bg-white border border-[#D1D5DB] hover:border-[#141414] text-[#141414] flex items-center justify-center transition cursor-pointer"
-                    >
-                      <ArrowLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next showcase item"
-                      onClick={() => setActiveIdx((i) => (i + 1) % total)}
-                      className="w-9 h-9 rounded-full bg-white border border-[#D1D5DB] hover:border-[#141414] text-[#141414] flex items-center justify-center transition cursor-pointer"
-                    >
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                  <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-black/35 px-4 py-3.5 text-white backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:px-5 sm:py-4">
+                    <h3 className="font-display text-[22px] font-semibold leading-tight">
+                      {item.title}
+                    </h3>
+                    <div className="my-2.5 border-t border-white/30" />
+                    <p className="flex items-start gap-2 text-[11px] font-medium leading-relaxed text-white/90 sm:text-xs">
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      <span>{item.label}</span>
+                    </p>
                   </div>
-                </div>
-              )}
-            </div>
-          </div>
+                </motion.article>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         )}
       </div>
     </section>

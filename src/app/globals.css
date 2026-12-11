@@ -2,9 +2,9 @@
 @import "./local-fonts.css";
 
 :root {
-  --font-display: 'Termina', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-body);
   --font-serif: var(--font-display);
-  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-tamil: 'Noto Sans Tamil', sans-serif;
 
   /* Clean White & Light-Gray Architectural Surfaces */
@@ -32,17 +32,30 @@
 
 @theme inline {
   --font-serif: var(--font-display);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-body);
 }
 
 @layer base {
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
+}
+
+/* Primary titles share a 22px scale; highlighted words inherit it as well. */
+h1,
+h2 {
+  font-size: 22px !important;
+}
+
+h1 *,
+h2 * {
+  font-size: inherit !important;
 }
 
 html {
@@ -52,7 +65,7 @@ html {
 body {
   background-color: #FFFFFF;
   color: #141414;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }

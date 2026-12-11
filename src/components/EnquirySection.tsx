@@ -49,7 +49,7 @@ export function EnquirySection({
                   <span aria-hidden="true" className="h-px w-5 bg-[#9CA3AF]" />
                   <span>Direct Project Enquiry</span>
                 </span>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-white">
+                <h2 className="font-display text-[22px] font-semibold leading-tight text-white">
                   Plan Your Visit to Anaikatti&apos;s Hidden Crown
                 </h2>
                 <p className="text-sm text-white/75 leading-relaxed">
