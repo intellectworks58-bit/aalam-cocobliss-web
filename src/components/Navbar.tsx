@@ -4,14 +4,14 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, Menu, X, ArrowUpRight, Trees, Palmtree, Sparkles } from "lucide-react";
+import { BookOpen, Menu, X, ArrowUpRight } from "lucide-react";
 import { useAppModal } from "./AppContext";
 import { LUXURY_EASE } from "./MotionPrimitives";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Collection", icon: Sparkles },
-  { href: "/aalam", label: "AALAM Villas", icon: Trees },
-  { href: "/coco-bliss", label: "Coco Bliss", icon: Palmtree },
+  { href: "/", label: "Collection" },
+  { href: "/aalam", label: "AALAM Villas" },
+  { href: "/coco-bliss", label: "Coco Bliss" },
 ];
 
 export function Navbar() {
@@ -97,12 +97,11 @@ export function Navbar() {
               item.href === "/"
                 ? pathname === "/"
                 : pathname.startsWith(item.href);
-            const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5 transition-colors ${
+                className={`relative px-4 py-1.5 rounded-full text-sm font-medium flex items-center transition-colors ${
                   isActive
                     ? "text-white"
                     : scrolled
@@ -123,7 +122,6 @@ export function Navbar() {
                     }`}
                   />
                 )}
-                <Icon className="w-3.5 h-3.5" />
                 <span>{item.label}</span>
               </Link>
             );
@@ -192,19 +190,17 @@ export function Navbar() {
                   item.href === "/"
                     ? pathname === "/"
                     : pathname.startsWith(item.href);
-                const Icon = item.icon;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${
+                    className={`flex items-center px-4 py-3 rounded-xl font-medium transition-colors ${
                       isActive
                         ? "bg-[#7A1818] text-white"
                         : "text-[#1E1C1A] hover:bg-[#1E1C1A]/5"
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
                     <span>{item.label}</span>
                   </Link>
                 );
