@@ -37,39 +37,34 @@ import { EnquirySection } from "./EnquirySection";
 
 const PORTAL_SLIDES: CinemaSlide[] = [
   {
-    image: "/images/site/site-valley-panorama.jpg",
-    alt: "Anaikatti Western Ghats Emerald Drone Panorama",
-    captionBadge: "Live Drone Aerial · Anaikatti Hills & Palm Canopy",
+    image: "/images/banners/aalam-gateway-hero.jpg",
+    alt: "Monumental Laterite & Terracotta Entrance Archway in Anaikatti",
+    captionBadge: "AALAM Grand Gateway · Western Ghats",
   },
   {
-    image: "/images/site/site-gate-angle.jpg",
-    alt: "Monumental Laterite & Terracotta Entrance Archway",
-    captionBadge: "Built Site Gateway · Architectural Stone Arch",
+    image: "/images/banners/aalam-valley-mist.jpg",
+    alt: "Anaikatti Western Ghats Emerald River Valley Panorama",
+    captionBadge: "Western Ghats Valley · 33-Acre Sanctuary",
   },
   {
-    image: "/images/site/site-mist-grid.jpg",
-    alt: "Misty Highland Terraced Villa Plots",
-    captionBadge: "Highland Morning Mist · Terraced Villa Avenues",
+    image: "/images/banners/coco-gate-palms.jpg",
+    alt: "Coco Bliss Laterite Stone Archway & Coconut Palm Grove",
+    captionBadge: "Coco Bliss Gateway · K-RERA Sanctuary",
   },
   {
-    image: "/images/site/site-road-aerial.jpg",
-    alt: "Mannarkkad-Anaikatti Road Estate Approach",
-    captionBadge: "Gated Estate Perimeter · Western Ghats Foothills",
+    image: "/images/banners/aalam-courtyard-villa.jpg",
+    alt: "AALAM Plunge Pool Courtyard Villa Residence",
+    captionBadge: "AALAM Courtyard Villa · Managed Rentals",
   },
   {
-    image: "/images/site/site-villa-dusk.jpg",
-    alt: "Villa Architecture Under Dusk Sky",
-    captionBadge: "On-Site Craft Residence · Anaikatti Retreat",
-  },
-  {
-    image: "/images/aalam/crops/courtyard-villa.jpg",
-    alt: "AALAM Finished Plunge Pool Courtyard Villa Render",
-    captionBadge: "AALAM Architectural Vision · Pool Villa",
-  },
-  {
-    image: "/images/coco-bliss/crops/clubhouse.jpg",
-    alt: "Coco Bliss Terracotta Clubhouse Pavilion",
+    image: "/images/banners/coco-clubhouse-twilight.jpg",
+    alt: "Coco Bliss Terracotta Clubhouse Pavilion at Twilight",
     captionBadge: "Coco Bliss Clubhouse · Luxury & Wellness",
+  },
+  {
+    image: "/images/banners/coco-pool-sanctuary.jpg",
+    alt: "Coco Bliss Timber-Decked Swimming Pool & Tropical Pergola",
+    captionBadge: "Resort Swimming Pool & Gardens",
   },
 ];
 
@@ -175,8 +170,8 @@ export function PortalView() {
                 <div>
                   <div className="relative h-64 sm:h-72 overflow-hidden">
                     <img
-                      src="/images/site/site-gate-front.jpg"
-                      alt="AALAM Real Built Gateway and Cottage Horizon"
+                      src="/images/banners/aalam-gateway-hero.jpg"
+                      alt="AALAM Grand Gateway and Cottage Horizon"
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#FAF3E3] via-transparent to-black/20" />
@@ -253,7 +248,7 @@ export function PortalView() {
                 <div>
                   <div className="relative h-64 sm:h-72 overflow-hidden">
                     <img
-                      src="/images/coco-bliss/crops/clubhouse.jpg"
+                      src="/images/banners/coco-clubhouse-twilight.jpg"
                       alt="Coco Bliss Terracotta Clubhouse Pavilion"
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
                     />
@@ -333,9 +328,9 @@ export function PortalView() {
       {/* 3. FULL-SIZE ANIMATED PARALLAX PHOTOGRAPH BAND — ZERO DARK EMPTY VOID! */}
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-y border-[#C79A3B]/40">
         <FullBleedAnimatedBackdrop
-          image="/images/site/site-mist-bowl.jpg"
+          image="/images/banners/aalam-sanctuary-mist-bowl.jpg"
           alt="Full aerial canopy of misty plots enclosed by Anaikatti Western Ghats"
-          overlayClass="bg-gradient-to-b from-[#FAF3E3]/82 via-[#FAF3E3]/58 to-[#FAF3E3]/88"
+          overlayClass="bg-gradient-to-b from-[#FAF3E3]/82 via-[#FAF3E3]/56 to-[#FAF3E3]/88"
         />
 
         <div className="max-w-7xl mx-auto relative z-10 space-y-8">

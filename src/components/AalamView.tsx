@@ -54,34 +54,29 @@ import { EnquirySection } from "./EnquirySection";
 
 const AALAM_SLIDES: CinemaSlide[] = [
   {
-    image: "/images/site/site-gate-angle.jpg",
-    alt: "AALAM Real Built Laterite & Terracotta Grand Gateway Arch",
-    captionBadge: "Built Grand Entrance Arch · Anaikatti",
+    image: "/images/banners/aalam-gateway-hero.jpg",
+    alt: "AALAM Laterite & Terracotta Grand Gateway Archway in Anaikatti",
+    captionBadge: "Grand Entrance Arch · Anaikatti",
   },
   {
-    image: "/images/site/site-road-aerial.jpg",
-    alt: "Mannarkkad-Anaikatti Road Curving Approach and Estate Perimeter",
-    captionBadge: "Hill Approach Road · 33-Acre Sanctuary",
+    image: "/images/banners/aalam-valley-mist.jpg",
+    alt: "Anaikatti Western Ghats Emerald River Valley and Terraced Sanctuary",
+    captionBadge: "Western Ghats Valley · 33-Acre Sanctuary",
   },
   {
-    image: "/images/site/site-mist-grid.jpg",
-    alt: "Highland Mist Drift Over Terraced Plots",
-    captionBadge: "Morning Mountain Mist · Terraced Plots",
-  },
-  {
-    image: "/images/aalam/crops/entrance-mist.jpg",
-    alt: "AALAM Misty Mountains Master Vision",
-    captionBadge: "Western Ghats Crown · Master Vision",
-  },
-  {
-    image: "/images/site/site-villa-dusk.jpg",
-    alt: "Craft Courtyard Residence Under Anaikatti Sunset",
-    captionBadge: "On-Site Residence Progress",
-  },
-  {
-    image: "/images/aalam/crops/courtyard-villa.jpg",
-    alt: "AALAM Plunge Pool Courtyard Villa Render",
+    image: "/images/banners/aalam-courtyard-villa.jpg",
+    alt: "AALAM Plunge Pool Courtyard Villa Under Sunlit Palms",
     captionBadge: "Managed Rental Program Villa",
+  },
+  {
+    image: "/images/banners/aalam-terrace-twilight.jpg",
+    alt: "AALAM Terracotta Pavilion & Courtyard Residences at Dusk",
+    captionBadge: "Terracotta Pavilion · Evening Mist",
+  },
+  {
+    image: "/images/banners/aalam-sanctuary-mist-bowl.jpg",
+    alt: "Morning Mist Drifting Across Aalam Terraced Highland Plots",
+    captionBadge: "Morning Mountain Mist · Highland Plots",
   },
 ];
 
@@ -203,7 +198,7 @@ export function AalamView() {
           <Reveal className="lg:col-span-6">
             <div className="relative rounded-[1.75rem] overflow-hidden border-2 border-[#C79A3B]/55 shadow-xl group">
               <img
-                src="/images/aalam/crops/valley-hero.jpg"
+                src="/images/banners/aalam-valley-mist.jpg"
                 alt="Anaikatti Western Ghats River Valley"
                 className="w-full h-auto object-cover group-hover:scale-105 transition duration-700"
               />
@@ -245,9 +240,9 @@ export function AalamView() {
       {/* 3. FULL-SIZE ANIMATED PARALLAX BAND — WHY WE NAMED AALAM? */}
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-y border-[#C79A3B]/45">
         <FullBleedAnimatedBackdrop
-          image="/images/site/site-valley-panorama.jpg"
+          image="/images/banners/aalam-sanctuary-mist-bowl.jpg"
           alt="Full aerial canopy and terraced plots of the Western Ghats foothills"
-          overlayClass="bg-gradient-to-r from-[#FAF3E3]/92 via-[#FAF3E3]/80 to-[#FAF3E3]/62"
+          overlayClass="bg-gradient-to-r from-[#FAF3E3]/92 via-[#FAF3E3]/78 to-[#FAF3E3]/58"
         />
 
         <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -349,16 +344,16 @@ export function AalamView() {
           <Reveal delay={0.12} className="lg:col-span-6 space-y-5">
             <div className="rounded-[1.75rem] overflow-hidden border-2 border-[#C79A3B]/50 shadow-xl">
               <img
-                src="/images/aalam/crops/courtyard-villa.jpg"
+                src="/images/banners/aalam-courtyard-villa.jpg"
                 alt="Aalam Courtyard Plunge Pool Villa"
                 className="w-full h-auto object-cover"
               />
             </div>
             <div className="rounded-[1.75rem] overflow-hidden border border-[#C79A3B]/45 shadow-lg">
               <img
-                src="/images/aalam/crops/terrace-club.jpg"
+                src="/images/banners/aalam-terrace-twilight.jpg"
                 alt="Aalam Arched Terracotta Villas and Club"
-                className="w-full h-52 object-cover"
+                className="w-full h-56 object-cover"
               />
             </div>
           </Reveal>
@@ -390,22 +385,20 @@ export function AalamView() {
               <button
                 type="button"
                 onClick={() => setAmenityTab("signature")}
-                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
-                  amenityTab === "signature"
+                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${amenityTab === "signature"
                     ? "bg-[#7A1818] text-white shadow"
                     : "text-[#5C5248] hover:text-[#241E1A]"
-                }`}
+                  }`}
               >
                 Signature Amenities (10)
               </button>
               <button
                 type="button"
                 onClick={() => setAmenityTab("recreation")}
-                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
-                  amenityTab === "recreation"
+                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${amenityTab === "recreation"
                     ? "bg-[#243C28] text-white shadow"
                     : "text-[#5C5248] hover:text-[#241E1A]"
-                }`}
+                  }`}
               >
                 Recreational &amp; Sports (11)
               </button>

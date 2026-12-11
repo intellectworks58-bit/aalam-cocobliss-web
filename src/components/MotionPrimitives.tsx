@@ -7,6 +7,7 @@ import {
   useInView,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -124,11 +125,12 @@ export function FullBleedAnimatedBackdrop({
   overlayClass?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-11%", "11%"]);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1.03, 1.09]);
 
   return (
@@ -138,10 +140,29 @@ export function FullBleedAnimatedBackdrop({
       aria-hidden="true"
     >
       <motion.div
-        style={{ y, scale }}
-        className="absolute -inset-6 will-change-transform"
+        style={reducedMotion ? undefined : { y, scale }}
+        className="absolute -inset-12 will-change-transform"
       >
-        <img src={image} alt={alt} className="w-full h-full object-cover" />
+        <motion.div
+          animate={
+            reducedMotion
+              ? undefined
+              : {
+                  scale: [1.02, 1.07, 1.02],
+                  x: ["-0.8%", "0.8%", "-0.8%"],
+                }
+          }
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="w-full h-full will-change-transform"
+        >
+          <img
+            src={image}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.div>
       </motion.div>
       <div className={`absolute inset-0 ${overlayClass}`} />
     </div>

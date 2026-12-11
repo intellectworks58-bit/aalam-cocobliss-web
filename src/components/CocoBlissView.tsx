@@ -43,33 +43,28 @@ import { EnquirySection } from "./EnquirySection";
 
 const COCO_SLIDES: CinemaSlide[] = [
   {
-    image: "/images/coco-bliss/crops/gate.jpg",
-    alt: "Coco Bliss Stone Archway Entrance",
+    image: "/images/banners/coco-gate-palms.jpg",
+    alt: "Coco Bliss Stone Archway Entrance Framed by Coconut Palms",
     captionBadge: "Coco Bliss Entrance · Mindful Living, Redefined",
   },
   {
-    image: "/images/site/site-valley-panorama.jpg",
-    alt: "Coco Bliss Palm Valley & Highland Horizon Aerial",
-    captionBadge: "Drone Panorama · Coconut Groves & Plots",
-  },
-  {
-    image: "/images/coco-bliss/crops/clubhouse.jpg",
-    alt: "Coco Bliss Terracotta Club House",
+    image: "/images/banners/coco-clubhouse-twilight.jpg",
+    alt: "Coco Bliss Terracotta Club House Pavilion at Golden Hour",
     captionBadge: "The Club House Sanctuary",
   },
   {
-    image: "/images/coco-bliss/crops/swimming-pool.jpg",
-    alt: "Coco Bliss Timber-Decked Swimming Pool",
-    captionBadge: "Panoramic Deck Pool",
+    image: "/images/banners/coco-pool-sanctuary.jpg",
+    alt: "Coco Bliss Timber-Decked Swimming Pool and Gardens",
+    captionBadge: "Panoramic Teak-Deck Pool",
   },
   {
-    image: "/images/coco-bliss/crops/luxury-villa.jpg",
-    alt: "Coco Bliss Courtyard Luxury Villa",
+    image: "/images/banners/coco-luxury-villa.jpg",
+    alt: "Coco Bliss EcoSerenity Two-Story Courtyard Luxury Villa",
     captionBadge: "EcoSerenity Luxury Villas",
   },
   {
-    image: "/images/site/site-mist-bowl.jpg",
-    alt: "Misty Mountain Estate Envelope",
+    image: "/images/banners/aalam-valley-mist.jpg",
+    alt: "Anaikatti Western Ghats Palm Valley & Misty Hills",
     captionBadge: "Anaikatti Western Ghats Foothills",
   },
 ];
@@ -258,9 +253,9 @@ export function CocoBlissView() {
       {/* 4. FULL-SIZE ANIMATED PARALLAX ARCHITECTURAL TRIO: CLUBHOUSE · POOL · VILLA */}
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-y border-[#D3A84C]/40">
         <FullBleedAnimatedBackdrop
-          image="/images/site/site-mist-grid.jpg"
+          image="/images/banners/aalam-sanctuary-mist-bowl.jpg"
           alt="Misty Highland Avenues surrounding Coco Bliss"
-          overlayClass="bg-gradient-to-b from-[#295A36]/86 via-[#234C2D]/78 to-[#1D3F26]/90"
+          overlayClass="bg-gradient-to-b from-[#295A36]/84 via-[#234C2D]/74 to-[#1D3F26]/88"
         />
 
         <div className="max-w-7xl mx-auto space-y-8 relative z-10 text-[#FFFCE8]">
