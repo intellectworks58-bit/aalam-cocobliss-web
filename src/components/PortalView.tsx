@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Compass,
@@ -20,6 +20,7 @@ import { AnaikattiExploreCarousel } from "./AnaikattiExploreCarousel";
 import {
   EditorialMarquee,
   FullBleedAnimatedBackdrop,
+  LUXURY_EASE,
   OrnamentalRibbonHeader,
   Reveal,
   ScrollProgressBar,
@@ -129,7 +130,84 @@ const PORTAL_SHOWCASE_CATEGORIES: SpotlightCategory[] = [
   },
 ];
 
+const PORTAL_EXPERIENCES = [
+  {
+    eyebrow: "AALAM · 33-ACRE RETREAT",
+    title: "Wellness, rooted in nature.",
+    description:
+      "A gated Western Ghats sanctuary shaped around family time, wellness, and open-air living.",
+    benefits: [
+      "147 villa plots across 33 acres",
+      "Nine dedicated recreation zones",
+      "Wellness, nature, and adventure spaces",
+    ],
+    href: "/aalam",
+    action: "Explore AALAM",
+    theme: "ebony",
+  },
+  {
+    eyebrow: "COCO BLISS · ECO-SERENITY",
+    title: "Mindful living, redefined.",
+    description:
+      "A RERA-registered community pairing considered landscape design with everyday resort-style amenities.",
+    benefits: [
+      "151 plots across Blocks A and B",
+      "Plastic-free zone and solar street lights",
+      "Clubhouse, swimming pool, and outdoor recreation",
+    ],
+    href: "/coco-bliss",
+    action: "Explore Coco Bliss",
+    theme: "ivory",
+  },
+  {
+    eyebrow: "AALAM · MANAGED RENTAL",
+    title: "Stay when you like. Share when away.",
+    description:
+      "A villa ownership model that brings family stays together with managed hospitality and guest bookings.",
+    benefits: [
+      "You own your retreat villa",
+      "AALAM manages upkeep and guest stays",
+      "Rental income shared through an equal partnership",
+    ],
+    href: "/aalam",
+    action: "Discover Managed Rental",
+    theme: "jade",
+  },
+] as const;
+
+const PORTAL_EXPERIENCE_THEMES = {
+  ebony: {
+    card: "bg-[#111312] text-white",
+    eyebrow: "text-white/65",
+    body: "text-white/75",
+    divider: "border-white/20",
+    bullet: "bg-[#D9C68D]",
+    button: "bg-white text-[#141414] hover:bg-[#F0ECE1]",
+    ornament: "text-white/20",
+  },
+  ivory: {
+    card: "bg-[#EAE8DC] text-[#171815]",
+    eyebrow: "text-[#67685F]",
+    body: "text-[#57594F]",
+    divider: "border-[#171815]/15",
+    bullet: "bg-[#8A7955]",
+    button: "bg-[#171815] text-white hover:bg-[#30322D]",
+    ornament: "text-[#7B765F]/20",
+  },
+  jade: {
+    card: "bg-[#1E6664] text-white",
+    eyebrow: "text-white/70",
+    body: "text-white/80",
+    divider: "border-white/25",
+    bullet: "bg-[#D5C58D]",
+    button: "bg-white text-[#174E4C] hover:bg-[#E8F1EE]",
+    ornament: "text-white/25",
+  },
+} as const;
+
 export function PortalView() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div className="site-page min-h-screen bg-white text-[#141414]">
       <ScrollProgressBar />
@@ -330,6 +408,86 @@ export function PortalView() {
               );
             })}
           </StaggerGrid>
+        </div>
+      </section>
+
+      {/* 5. PROJECT & OWNERSHIP BENEFITS */}
+      <section className="overflow-hidden border-y border-[#E5E7EB] bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl space-y-9 sm:space-y-11">
+          <Reveal className="mx-auto max-w-2xl space-y-2.5 text-center">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6B7280]">
+              AALAM &amp; Coco Bliss · Anaikatti
+            </span>
+            <h2 className="font-display text-2xl font-semibold leading-tight text-[#141414] sm:text-4xl">
+              Your path to a more considered life in the hills
+            </h2>
+            <p className="text-xs leading-relaxed text-[#6B7280] sm:text-sm">
+              Explore two distinct communities and a managed rental model, each grounded in the Anaikatti landscape.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
+            {PORTAL_EXPERIENCES.map((experience, index) => {
+              const theme = PORTAL_EXPERIENCE_THEMES[experience.theme];
+
+              return (
+                <motion.article
+                  key={experience.eyebrow}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.62, delay: index * 0.1, ease: LUXURY_EASE }}
+                  whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                  className={`group relative isolate flex min-h-[400px] flex-col overflow-hidden rounded-[1.6rem] p-6 shadow-[0_18px_48px_rgba(17,24,39,0.12)] sm:min-h-[430px] sm:p-8 ${theme.card}`}
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 380 180"
+                    fill="none"
+                    className={`pointer-events-none absolute -right-5 -top-3 h-40 w-72 ${theme.ornament}`}
+                  >
+                    <path d="M0 156C124 156 195 143 292 0" stroke="currentColor" strokeWidth="1.3" />
+                    <path d="M0 156C131 156 205 143 306 0" stroke="currentColor" strokeWidth="1.3" />
+                    <path d="M0 156C138 156 216 143 320 0" stroke="currentColor" strokeWidth="1.3" />
+                    <path d="M0 156C145 156 226 143 334 0" stroke="currentColor" strokeWidth="1.3" />
+                    <path d="M0 156C152 156 237 143 348 0" stroke="currentColor" strokeWidth="1.3" />
+                    <path d="M0 156C159 156 247 143 362 0" stroke="currentColor" strokeWidth="1.3" />
+                  </svg>
+
+                  <div className="relative z-10 flex h-full flex-1 flex-col">
+                    <span className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${theme.eyebrow}`}>
+                      {experience.eyebrow}
+                    </span>
+                    <h3 className="mt-5 max-w-[18rem] font-display text-2xl font-semibold leading-tight sm:text-[1.75rem]">
+                      {experience.title}
+                    </h3>
+                    <p className={`mt-3 max-w-sm text-sm leading-relaxed ${theme.body}`}>
+                      {experience.description}
+                    </p>
+
+                    <div className={`my-5 border-t ${theme.divider}`} />
+                    <p className="text-xs font-semibold">What makes it distinct</p>
+                    <ul className="mt-3 space-y-2.5">
+                      {experience.benefits.map((benefit) => (
+                        <li key={benefit} className={`flex items-start gap-2.5 text-xs leading-relaxed sm:text-[13px] ${theme.body}`}>
+                          <span aria-hidden="true" className={`mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full ${theme.bullet}`} />
+                          <span>{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Link
+                      href={experience.href}
+                      className={`mt-auto inline-flex w-fit items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold transition duration-300 group-hover:gap-3 ${theme.button}`}
+                    >
+                      {experience.action}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
