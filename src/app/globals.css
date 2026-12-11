@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "./local-fonts.css";
+
+:root {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-tamil: 'Noto Sans Tamil', sans-serif;
+
+  /* Brochure-Matched Ivory & Sunlit Cream Surfaces */
+  --surface-ivory: #FAF3E3;
+  --surface-linen: #F3E8CE;
+  --surface-cream: #FFFCE8;
+  --ink-charcoal: #241E1A;
+  --ink-muted: #5C5248;
+
+  /* Aalam Brand Tokens */
+  --aalam-ivory: #FAF3E3;
+  --aalam-parchment: #F3E8CE;
+  --aalam-maroon: #7A1818;
+  --aalam-maroon-deep: #5B1010;
+  --aalam-forest: #243C28;
+  --aalam-gold: #C79A3B;
+
+  /* Coco Bliss Brand Tokens */
+  --coco-cream: #FFFCE8;
+  --coco-sand: #F7F1D5;
+  --coco-brown: #563826;
+  --coco-palm: #295A36;
+  --coco-terracotta: #B65234;
+  --coco-gold: #D3A84C;
+}
+
+@theme inline {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface-ivory);
+  color: var(--ink-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-monument {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
+}
+
+/* Warm Brochure Paper Textures */
+.parchment-texture {
+  background-color: #FAF3E3;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(199, 154, 59, 0.13) 0, transparent 48%),
+    radial-gradient(at 88% 78%, rgba(122, 24, 24, 0.055) 0, transparent 48%);
+}
+
+.coco-texture {
+  background-color: #FFFCE8;
+  background-image:
+    radial-gradient(at 18% 15%, rgba(41, 90, 54, 0.08) 0, transparent 45%),
+    radial-gradient(at 85% 80%, rgba(182, 82, 52, 0.07) 0, transparent 45%);
+}
+
+/* Animated Mist & Sunlight Shimmer */
+@keyframes mistDrift {
+  0% {
+    transform: translate3d(-3%, 0, 0) scale(1.01);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(3%, -1.5%, 0) scale(1.05);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0) scale(1.01);
+    opacity: 0.28;
+  }
+}
+
+.animate-mist {
+  animation: mistDrift 16s ease-in-out infinite;
+}
+
+/* Crisp Gold Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(92, 82, 72, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(122, 24, 24, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 24, 24, 0.55);
+}
