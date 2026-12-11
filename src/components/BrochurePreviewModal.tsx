@@ -99,9 +99,7 @@ function BrochureDialogContent({
                       onClick={() => handleProjectSwitch(id)}
                       className={`px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                         selected
-                          ? id === "aalam"
-                            ? "bg-[#7A1818] text-white shadow"
-                            : "bg-[#295A36] text-white shadow"
+                          ? "bg-white text-[#141414] shadow"
                           : "text-white/75 hover:text-white"
                       }`}
                     >
@@ -134,11 +132,7 @@ function BrochureDialogContent({
               <a
                 href={project.brochurePdfUrl}
                 download={project.brochureFilename}
-                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5 shadow-lg transition-transform hover:scale-[1.02] ${
-                  projectId === "aalam"
-                    ? "bg-[#7A1818] hover:bg-[#5F1010]"
-                    : "bg-[#295A36] hover:bg-[#1E4728]"
-                }`}
+                className="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#141414] hover:bg-[#F7F7F8] flex items-center gap-1.5 shadow-lg transition-transform hover:scale-[1.02]"
               >
                 <Download className="w-4 h-4" />
                 <span>Download PDF</span>
@@ -199,7 +193,7 @@ function BrochureDialogContent({
                 <img
                   src={activeSpread.image}
                   alt={`${project.name} Brochure Spread ${activeSpread.page}: ${activeSpread.title}`}
-                  className="w-full h-auto block bg-[#FAF3E3]"
+                  className="w-full h-auto block bg-[#F7F7F8]"
                 />
               </motion.div>
             </AnimatePresence>

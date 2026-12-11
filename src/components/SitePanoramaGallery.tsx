@@ -7,15 +7,15 @@ import { SITE_GALLERY_PHOTOS } from "@/data/projects";
 import { LUXURY_EASE, OrnamentalRibbonHeader, Reveal } from "./MotionPrimitives";
 
 export function SitePanoramaGallery({
-  accent = "aalam",
+  accent: _accent = "aalam",
 }: {
   accent?: "aalam" | "coco-bliss";
 }) {
+  void _accent;
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const activePhoto = SITE_GALLERY_PHOTOS[selectedIdx];
-  const isCoco = accent === "coco-bliss";
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -34,22 +34,15 @@ export function SitePanoramaGallery({
   }, [lightboxOpen]);
 
   return (
-    <section
-      className={`py-14 sm:py-16 border-y border-[#C79A3B]/35 ${
-        isCoco ? "bg-[#F7F1D5]" : "bg-[#F3E8CE]"
-      }`}
-    >
+    <section className="py-16 sm:py-20 border-y border-[#E5E7EB] bg-[#F7F7F8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2.5 max-w-2xl">
-            <OrnamentalRibbonHeader
-              title="On-Site Drone & Gateway Photography"
-              theme={isCoco ? "coco-bliss" : "aalam"}
-            />
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#241E1A]">
+            <OrnamentalRibbonHeader title="On-Site Drone & Gateway Photography" />
+            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
               Real Progress on Ground in Anaikatti
             </h2>
-            <p className="text-sm text-[#5C5248]">
+            <p className="text-sm text-[#6B7280]">
               Inspect our actual built laterite entrance archway, curving estate avenues, terraced plot layout, and lush misty mountain foothills.
             </p>
           </div>
@@ -57,11 +50,7 @@ export function SitePanoramaGallery({
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
-            className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold flex items-center gap-2 self-start cursor-pointer transition shadow-sm ${
-              isCoco
-                ? "bg-[#295A36] text-white hover:bg-[#1E4728]"
-                : "bg-[#7A1818] text-white hover:bg-[#5E1111]"
-            }`}
+            className="px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold flex items-center gap-2 self-start cursor-pointer transition shadow-sm bg-[#141414] text-white hover:bg-[#262626]"
           >
             <Maximize2 className="w-4 h-4" />
             <span>Open Full-Size Photo</span>
@@ -69,8 +58,8 @@ export function SitePanoramaGallery({
         </Reveal>
 
         {/* Full-Width Active Photo Stage */}
-        <div className="rounded-3xl overflow-hidden border-2 border-[#C79A3B]/55 bg-white shadow-[0_20px_50px_rgba(36,30,26,0.12)]">
-          <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-[#E8DEC3]">
+        <div className="rounded-2xl overflow-hidden border border-[#E5E7EB] bg-white shadow-[0_16px_44px_rgba(17,24,39,0.08)]">
+          <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-[#F7F7F8]">
             <AnimatePresence mode="wait">
               <motion.img
                 key={activePhoto.image}
@@ -88,12 +77,12 @@ export function SitePanoramaGallery({
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
 
             <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-4">
-              <div className="bg-[#FAF3E3]/92 backdrop-blur-md px-4 py-2 rounded-2xl border border-[#C79A3B]/50 shadow">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#7A1818] font-bold">
+              <div className="bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl border border-[#E5E7EB] shadow-sm">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-[#6B7280] font-semibold">
                   Frame {String(selectedIdx + 1).padStart(2, "0")} /{" "}
                   {SITE_GALLERY_PHOTOS.length} · {activePhoto.tag}
                 </span>
-                <h3 className="font-display text-lg sm:text-xl font-bold text-[#241E1A]">
+                <h3 className="font-display text-base sm:text-lg font-semibold text-[#141414]">
                   {activePhoto.title}
                 </h3>
               </div>
@@ -109,7 +98,7 @@ export function SitePanoramaGallery({
                         SITE_GALLERY_PHOTOS.length
                     )
                   }
-                  className="p-2.5 rounded-full bg-[#FAF3E3]/90 hover:bg-white text-[#241E1A] shadow cursor-pointer transition"
+                  className="p-2.5 rounded-full bg-white/95 hover:bg-white text-[#141414] border border-[#E5E7EB] shadow cursor-pointer transition"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -119,7 +108,7 @@ export function SitePanoramaGallery({
                   onClick={() =>
                     setSelectedIdx((i) => (i + 1) % SITE_GALLERY_PHOTOS.length)
                   }
-                  className="p-2.5 rounded-full bg-[#FAF3E3]/90 hover:bg-white text-[#241E1A] shadow cursor-pointer transition"
+                  className="p-2.5 rounded-full bg-white/95 hover:bg-white text-[#141414] border border-[#E5E7EB] shadow cursor-pointer transition"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -127,8 +116,8 @@ export function SitePanoramaGallery({
             </div>
           </div>
 
-          {/* Warm Parchment Thumbnail Rail */}
-          <div className="p-3 bg-[#FAF3E3] border-t border-[#C79A3B]/30 grid grid-cols-4 sm:grid-cols-7 gap-2">
+          {/* Light Gray Thumbnail Rail */}
+          <div className="p-3 bg-[#F7F7F8] border-t border-[#E5E7EB] grid grid-cols-4 sm:grid-cols-7 gap-2">
             {SITE_GALLERY_PHOTOS.map((photo, idx) => {
               const active = idx === selectedIdx;
               return (
@@ -138,10 +127,8 @@ export function SitePanoramaGallery({
                   onClick={() => setSelectedIdx(idx)}
                   className={`relative rounded-xl overflow-hidden aspect-[16/10] border-2 transition-all cursor-pointer ${
                     active
-                      ? isCoco
-                        ? "border-[#295A36] scale-[1.03] shadow-md"
-                        : "border-[#7A1818] scale-[1.03] shadow-md"
-                      : "border-black/10 opacity-65 hover:opacity-100"
+                      ? "border-[#141414] scale-[1.03] shadow-md"
+                      : "border-transparent opacity-65 hover:opacity-100"
                   }`}
                 >
                   <img

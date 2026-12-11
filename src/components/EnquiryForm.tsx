@@ -150,26 +150,26 @@ export function EnquiryForm({
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="rounded-2xl bg-[#FAF3E3] border border-[#C79A3B]/45 p-6 sm:p-8 text-center space-y-5 shadow-inner"
+        className="rounded-2xl bg-white border border-[#E5E7EB] p-6 sm:p-8 text-center space-y-5 shadow-sm"
       >
-        <div className="w-14 h-14 mx-auto rounded-full bg-[#243C28] text-[#FAF3E3] flex items-center justify-center shadow-lg">
+        <div className="w-14 h-14 mx-auto rounded-full bg-[#141414] text-white flex items-center justify-center shadow-lg">
           <CheckCircle2 className="w-8 h-8" />
         </div>
 
         <div className="space-y-1.5">
-          <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] bg-[#7A1818]/10 text-[#7A1818]">
+          <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] bg-[#F7F7F8] border border-[#E5E7EB] text-[#141414]">
             Enquiry Confirmed · {success.id}
           </span>
-          <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1E1C1A]">
+          <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#141414]">
             Thank You, {name}
           </h3>
-          <p className="text-sm text-[#5A534C] max-w-md mx-auto">
+          <p className="text-sm text-[#6B7280] max-w-md mx-auto">
             Your enquiry for{" "}
-            <strong className="text-[#1E1C1A]">{success.project}</strong> from{" "}
-            <strong className="text-[#1E1C1A]">{success.city}</strong>{" "}
+            <strong className="text-[#141414]">{success.project}</strong> from{" "}
+            <strong className="text-[#141414]">{success.city}</strong>{" "}
             {plotInterest ? `(${plotInterest}) ` : ""}
             has been registered at{" "}
-            <span className="font-medium text-[#1E1C1A]">{phone}</span>.
+            <span className="font-medium text-[#141414]">{phone}</span>.
           </p>
         </div>
 
@@ -177,7 +177,7 @@ export function EnquiryForm({
           <a
             href={downloadProject.brochurePdfUrl}
             download={downloadProject.brochureFilename}
-            className="px-5 py-2.5 rounded-full bg-[#7A1818] text-white text-sm font-semibold flex items-center gap-2 hover:bg-[#5E1111] transition shadow"
+            className="px-5 py-2.5 rounded-full bg-[#141414] text-white text-sm font-semibold flex items-center gap-2 hover:bg-[#262626] transition shadow"
           >
             <Download className="w-4 h-4" />
             <span>Download {downloadProject.name} Brochure</span>
@@ -240,12 +240,8 @@ export function EnquiryForm({
                   onClick={() => setProject(choice)}
                   className={`px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all text-center cursor-pointer ${
                     selected
-                      ? choice === "Coco Bliss"
-                        ? "bg-[#295A36] border-[#295A36] text-white shadow-md"
-                        : choice === "Aalam"
-                        ? "bg-[#7A1818] border-[#7A1818] text-white shadow-md"
-                        : "bg-[#1E1C1A] border-[#1E1C1A] text-white shadow-md"
-                      : "bg-white/80 border-[#1E1C1A]/15 text-[#1E1C1A] hover:border-[#C79A3B]"
+                      ? "bg-[#141414] border-[#141414] text-white shadow-sm"
+                      : "bg-white border-[#E5E7EB] text-[#141414] hover:border-[#9CA3AF]"
                   }`}
                 >
                   {choice}
@@ -276,7 +272,7 @@ export function EnquiryForm({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Karthik Subramanian"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#1E1C1A]/15 text-sm text-[#1E1C1A] placeholder:text-[#5A534C]/55 focus:outline-none focus:border-[#7A1818] focus:ring-2 focus:ring-[#7A1818]/15"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E5E7EB] text-sm text-[#141414] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#141414] focus:ring-2 focus:ring-[#141414]/10"
             />
           </div>
         </div>
@@ -310,12 +306,12 @@ export function EnquiryForm({
               onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
               onBlur={() => setPhoneTouched(true)}
               placeholder="e.g. 9876543210"
-              className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border text-sm text-[#1E1C1A] placeholder:text-[#5A534C]/55 focus:outline-none focus:ring-2 ${
+              className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border text-sm text-[#141414] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 ${
                 phoneTouched && phone.length > 0 && !phoneCheck.valid
-                  ? "border-[#7A1818] focus:border-[#7A1818] focus:ring-[#7A1818]/15"
+                  ? "border-red-600 focus:border-red-600 focus:ring-red-600/10"
                   : phoneCheck.valid
-                  ? "border-[#295A36]/60 focus:border-[#295A36] focus:ring-[#295A36]/15"
-                  : "border-[#1E1C1A]/15 focus:border-[#7A1818] focus:ring-[#7A1818]/15"
+                  ? "border-emerald-700/60 focus:border-emerald-700 focus:ring-emerald-700/10"
+                  : "border-[#E5E7EB] focus:border-[#141414] focus:ring-[#141414]/10"
               }`}
             />
           </div>
@@ -346,7 +342,7 @@ export function EnquiryForm({
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="Enter your city (e.g. Coimbatore)"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#1E1C1A]/15 text-sm text-[#1E1C1A] placeholder:text-[#5A534C]/55 focus:outline-none focus:border-[#7A1818] focus:ring-2 focus:ring-[#7A1818]/15"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E5E7EB] text-sm text-[#141414] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#141414] focus:ring-2 focus:ring-[#141414]/10"
           />
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -357,8 +353,8 @@ export function EnquiryForm({
               onClick={() => setCity(c)}
               className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition cursor-pointer ${
                 city.toLowerCase() === c.toLowerCase()
-                  ? "bg-[#1E1C1A] text-white border-[#1E1C1A]"
-                  : "bg-white/75 text-[#5A534C] border-[#1E1C1A]/15 hover:border-[#7A1818]/45"
+                  ? "bg-[#141414] text-white border-[#141414]"
+                  : "bg-white text-[#4B5563] border-[#E5E7EB] hover:border-[#9CA3AF]"
               }`}
             >
               {c}
@@ -399,11 +395,7 @@ export function EnquiryForm({
         disabled={submitting}
         whileHover={{ scale: 1.01 }}
         whileTap={{ scale: 0.99 }}
-        className={`w-full py-3.5 px-6 rounded-xl text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl transition cursor-pointer disabled:opacity-60 ${
-          project === "Coco Bliss"
-            ? "bg-[#295A36] hover:bg-[#20492B] shadow-[#295A36]/20"
-            : "bg-[#7A1818] hover:bg-[#5E1111] shadow-[#7A1818]/20"
-        }`}
+        className="w-full py-3.5 px-6 rounded-xl text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition cursor-pointer disabled:opacity-60 bg-[#141414] hover:bg-[#262626]"
       >
         {submitting ? (
           <>
@@ -413,7 +405,7 @@ export function EnquiryForm({
         ) : (
           <>
             <Send className="w-4 h-4" />
-            <span>Submit Enquiry &amp; Unlock Brochure Access</span>
+            <span>Submit Enquiry</span>
           </>
         )}
       </motion.button>

@@ -71,10 +71,11 @@ export function CinemaBannerHero({
   scriptAccent,
   subheadline,
   actions,
-  theme = "portal",
+  theme: _theme = "portal",
   rightBadge,
   stats,
 }: CinemaBannerHeroProps) {
+  void _theme;
   const heroRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -88,7 +89,6 @@ export function CinemaBannerHero({
   const activeSlot = deck.frontSlot === "A" ? deck.slotA : (deck.slotB ?? deck.slotA);
   const index = activeSlot.slideIndex % Math.max(slides.length, 1);
   const current = slides[index] ?? slides[0];
-  const isCoco = theme === "coco-bliss";
 
   const transitionDeck = (prev: HeroDeckState, targetIndex: number): HeroDeckState => {
     const currentFront =
@@ -324,9 +324,7 @@ export function CinemaBannerHero({
               animate={{ scaleX: 1 }}
               transition={{ duration: SLIDE_DURATION_S, ease: "linear" }}
               aria-hidden="true"
-              className={`absolute top-0 left-0 right-0 h-[2px] origin-left ${
-                isCoco ? "bg-[#8AD19C]" : "bg-[#E6C46D]"
-              }`}
+              className="absolute top-0 left-0 right-0 h-[2px] origin-left bg-[#E6C46D]"
             />
           )}
 
@@ -342,7 +340,7 @@ export function CinemaBannerHero({
               )}
             </div>
 
-            <h1 className="font-sans text-2xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-tight leading-[1.14] text-white">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.5rem] font-semibold leading-[1.15] text-white">
               {headline}
             </h1>
 

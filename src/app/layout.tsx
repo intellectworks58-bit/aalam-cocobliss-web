@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col selection:bg-[#7A1818] selection:text-[#FAF3E3]">
+      <body className="min-h-full flex flex-col bg-white text-[#141414] selection:bg-[#141414] selection:text-white">
         <AppProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

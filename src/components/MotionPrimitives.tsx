@@ -15,7 +15,7 @@ import {
 export const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function ScrollProgressBar({
-  colorClass = "bg-[#7A1818]/80",
+  colorClass = "bg-[#141414]",
 }: {
   colorClass?: string;
 }) {
@@ -116,7 +116,7 @@ export const staggerItemVariant = {
 export function FullBleedAnimatedBackdrop({
   image,
   alt,
-  overlayClass = "bg-gradient-to-b from-[#FAF3E3]/82 via-[#FAF3E3]/72 to-[#FAF3E3]/90",
+  overlayClass = "bg-gradient-to-b from-white/85 via-white/70 to-white/90",
 }: {
   image: string;
   alt: string;
@@ -215,23 +215,14 @@ export function AnimatedCounter({
 
 export function OrnamentalRibbonHeader({
   title,
-  theme = "aalam",
 }: {
   title: string;
   theme?: "aalam" | "coco-bliss";
 }) {
-  const isCoco = theme === "coco-bliss";
   return (
     <div className="inline-flex items-center gap-3">
-      <span
-        aria-hidden="true"
-        className={`h-px w-6 ${isCoco ? "bg-[#295A36]" : "bg-[#7A1818]"}`}
-      />
-      <span
-        className={`text-[11px] uppercase tracking-[0.18em] font-semibold ${
-          isCoco ? "text-[#295A36]" : "text-[#7A1818]"
-        }`}
-      >
+      <span aria-hidden="true" className="h-px w-6 bg-[#9CA3AF]" />
+      <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
         {title}
       </span>
     </div>
@@ -240,25 +231,44 @@ export function OrnamentalRibbonHeader({
 
 export function EditorialMarquee({
   items,
-  bgClass = "bg-[#1E1A17] text-[#FAF6EE] border-y border-[#C79A3B]/25",
+  bgClass = "bg-[#F7F7F8] text-[#4B5563] border-y border-[#E5E7EB]",
 }: {
   items: string[];
   bgClass?: string;
 }) {
+  const reducedMotion = useReducedMotion();
+  const copies = reducedMotion ? 1 : 2;
+
+  if (items.length === 0) return null;
+
   return (
-    <div className={`py-3.5 px-4 sm:px-6 lg:px-8 ${bgClass}`}>
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center md:justify-between gap-x-6 gap-y-2 text-[11px] font-medium tracking-[0.14em] uppercase">
-        {items.map((label, idx) => (
-          <React.Fragment key={label}>
-            <span>{label}</span>
-            {idx < items.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="hidden md:inline-block h-3 w-px bg-current opacity-25"
-              />
-            )}
-          </React.Fragment>
-        ))}
+    <div className={`overflow-hidden py-3.5 ${bgClass}`}>
+      <div className="max-w-7xl mx-auto overflow-hidden">
+        <motion.div
+          className="flex w-max items-center text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase"
+          animate={reducedMotion ? undefined : { x: ["0%", "-50%"] }}
+          transition={{ duration: 34, ease: "linear", repeat: Infinity }}
+        >
+          {Array.from({ length: copies }, (_, copyIndex) => (
+            <div
+              key={`marquee-copy-${copyIndex}`}
+              aria-hidden={copyIndex > 0}
+              className="flex shrink-0 items-center gap-x-6 sm:gap-x-8 px-4 sm:px-6"
+            >
+              {items.map((label, idx) => (
+                <React.Fragment key={`${copyIndex}-${idx}-${label}`}>
+                  <span className="whitespace-nowrap">{label}</span>
+                  {idx < items.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="h-3 w-px shrink-0 bg-[#D1D5DB]"
+                    />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          ))}
+        </motion.div>
       </div>
     </div>
   );

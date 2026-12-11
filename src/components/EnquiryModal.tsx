@@ -40,16 +40,16 @@ export function EnquiryModal() {
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.35, ease: LUXURY_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-3xl bg-[#FAF4E6] border border-[#C79A3B]/45 shadow-[0_30px_90px_rgba(0,0,0,0.45)] overflow-hidden"
+            className="w-full max-w-xl rounded-2xl bg-[#F7F7F8] border border-[#E5E7EB] shadow-[0_30px_90px_rgba(0,0,0,0.4)] overflow-hidden"
           >
             {/* Header Strip */}
-            <div className="bg-gradient-to-r from-[#243C28] via-[#1E1C1A] to-[#7A1818] px-6 py-5 text-[#FAF3E3] flex items-start justify-between gap-4">
+            <div className="bg-[#141414] px-6 py-5 text-white flex items-start justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#E6C46D] font-semibold">
+                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#D1D5DB] font-semibold">
                   <Compass className="w-3.5 h-3.5" />
                   <span>Anaikatti Private Visit &amp; Plot Desk</span>
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold mt-1">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold mt-1">
                   Request Project Dossier &amp; Visit
                 </h2>
               </div>

@@ -2,37 +2,47 @@
 @import "./local-fonts.css";
 
 :root {
-  --font-serif: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Termina', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-display);
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-tamil: 'Noto Sans Tamil', sans-serif;
 
-  /* Clean Architectural Surfaces */
-  --surface-ivory: #FAF6EE;
-  --surface-linen: #F2EBD9;
-  --surface-cream: #FCF9F0;
-  --ink-charcoal: #1E1A17;
-  --ink-muted: #5C5248;
+  /* Clean White & Light-Gray Architectural Surfaces */
+  --surface-ivory: #FFFFFF;
+  --surface-linen: #F7F7F8;
+  --surface-cream: #FFFFFF;
+  --ink-charcoal: #141414;
+  --ink-muted: #6B7280;
 
-  /* Aalam Brand Tokens */
-  --aalam-ivory: #FAF3E3;
-  --aalam-parchment: #F3E8CE;
-  --aalam-maroon: #7A1818;
-  --aalam-maroon-deep: #5B1010;
-  --aalam-forest: #243C28;
+  /* Subtle Brand Accent Tokens */
+  --aalam-ivory: #FFFFFF;
+  --aalam-parchment: #F7F7F8;
+  --aalam-maroon: #141414;
+  --aalam-maroon-deep: #0A0A0A;
+  --aalam-forest: #1F2937;
   --aalam-gold: #C79A3B;
 
-  /* Coco Bliss Brand Tokens */
-  --coco-cream: #FFFCE8;
-  --coco-sand: #F7F1D5;
-  --coco-brown: #563826;
-  --coco-palm: #295A36;
-  --coco-terracotta: #B65234;
-  --coco-gold: #D3A84C;
+  --coco-cream: #FFFFFF;
+  --coco-sand: #F7F7F8;
+  --coco-brown: #141414;
+  --coco-palm: #1F2937;
+  --coco-terracotta: #4B5563;
+  --coco-gold: #C79A3B;
 }
 
 @theme inline {
-  --font-serif: var(--font-serif);
+  --font-serif: var(--font-display);
   --font-sans: var(--font-sans);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
 }
 
 html {
@@ -40,35 +50,46 @@ html {
 }
 
 body {
-  background-color: var(--surface-ivory);
-  color: var(--ink-charcoal);
+  background-color: #FFFFFF;
+  color: #141414;
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
+.site-page > section:not(:first-of-type) {
+  padding-block: clamp(2.75rem, 4.6vw, 4rem);
+}
+
+.nav-scroll-target {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 639px) {
+  .site-page > section:not(:first-of-type) {
+    padding-block: 2.75rem;
+  }
+}
+
 .font-monument {
-  font-family: var(--font-sans);
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
   font-weight: 600;
 }
 
 .font-display {
-  font-family: var(--font-sans);
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 .font-tamil {
   font-family: var(--font-tamil);
 }
 
-/* Clean Architectural Paper Surfaces */
-.parchment-texture {
-  background-color: #FAF6EE;
-}
-
+/* Pure White Surfaces */
+.parchment-texture,
 .coco-texture {
-  background-color: #FCF9F0;
+  background-color: #FFFFFF;
 }
 
 /* Animated Mist & Sunlight Shimmer */

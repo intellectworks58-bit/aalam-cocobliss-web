@@ -25,10 +25,11 @@ import { COCO_BLISS_CONTENT, PROJECTS } from "@/data/projects";
 import { useAppModal } from "./AppContext";
 import { CinemaBannerHero, type CinemaSlide } from "./CinemaBannerHero";
 import { SitePanoramaGallery } from "./SitePanoramaGallery";
+import { AnaikattiExploreCarousel } from "./AnaikattiExploreCarousel";
 import {
   EditorialMarquee,
-  FullBleedAnimatedBackdrop,
   LUXURY_EASE,
+  OrnamentalRibbonHeader,
   Reveal,
   ScrollProgressBar,
   SpotlightTiltCard,
@@ -77,8 +78,8 @@ export function CocoBlissView() {
     COCO_BLISS_CONTENT.amenityGroups[selectedAmenityGroupIdx];
 
   return (
-    <div className="min-h-screen bg-[#FFFCE8] text-[#241E1A] coco-texture">
-      <ScrollProgressBar colorClass="bg-[#295A36]" />
+    <div className="site-page min-h-screen bg-white text-[#141414]">
+      <ScrollProgressBar />
 
       {/* 1. COMPACT FULL-SIZE ANIMATED HERO BANNER */}
       <CinemaBannerHero
@@ -99,7 +100,7 @@ export function CocoBlissView() {
           { value: "12", label: "Amenities" },
         ]}
         rightBadge={
-          <span className="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-[#295A36] border border-[#D3A84C]/60 text-[11px] font-semibold tracking-wider text-white shadow">
+          <span className="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-white/95 border border-[#E5E7EB] text-[11px] font-semibold tracking-wider text-[#141414] shadow-sm">
             K-RERA/PRJ/PKD/132/2025
           </span>
         }
@@ -108,7 +109,7 @@ export function CocoBlissView() {
             <button
               type="button"
               onClick={() => openEnquiry({ project: "Coco Bliss" })}
-              className="px-5 py-2.5 rounded-full bg-[#295A36] hover:bg-[#1E4728] border border-[#D3A84C]/60 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-md transition hover:scale-[1.02] cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-white hover:bg-[#F7F7F8] text-[#141414] text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm transition hover:scale-[1.02] cursor-pointer"
             >
               <span>Enquire Coco Bliss</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -117,7 +118,7 @@ export function CocoBlissView() {
             <a
               href={PROJECTS["coco-bliss"].brochurePdfUrl}
               download={PROJECTS["coco-bliss"].brochureFilename}
-              className="px-5 py-2.5 rounded-full bg-[#D3A84C] hover:bg-[#e1b85d] text-[#241E1A] text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition hover:scale-[1.02]"
+              className="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition hover:scale-[1.02]"
             >
               <Download className="w-4 h-4" />
               <span>Download PDF</span>
@@ -143,13 +144,12 @@ export function CocoBlissView() {
           "TERRACOTTA CLUB HOUSE · SWIMMING POOL · TURF COURT",
           "FACE RECOGNITION & APP OTP ACCESS",
         ]}
-        bgClass="bg-[#295A36] text-[#FFFCE8] border-y border-[#D3A84C]/45"
       />
 
       {/* 2. SUSTAINABLE COMMITMENTS + BRAND RERA EMBLEM */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#F7F1D5] border-b border-[#D3A84C]/35">
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F7F7F8] border-b border-[#E5E7EB]">
         <div className="max-w-7xl mx-auto space-y-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white/90 rounded-3xl p-5 sm:p-6 border border-[#295A36]/25 shadow-sm">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] shadow-sm">
             <img
               src={PROJECTS["coco-bliss"].logoImage}
               alt="Coco Bliss EcoSerenity Logo"
@@ -157,16 +157,16 @@ export function CocoBlissView() {
             />
             <div className="flex flex-wrap gap-6 text-xs sm:text-sm">
               <div>
-                <span className="font-sans tabular-nums text-base sm:text-lg font-semibold text-[#295A36] block">
+                <span className="font-sans tabular-nums text-base sm:text-lg font-semibold text-[#141414] block">
                   K-RERA/PRJ/PKD/132/2025
                 </span>
-                <span className="text-[#5C5248]">www.rera.kerala.gov.in</span>
+                <span className="text-[#6B7280]">www.rera.kerala.gov.in</span>
               </div>
               <div>
-                <span className="font-sans tabular-nums text-base sm:text-lg font-semibold text-[#563826] block">
+                <span className="font-sans tabular-nums text-base sm:text-lg font-semibold text-[#141414] block">
                   Block A (73) &amp; Block B (78)
                 </span>
-                <span className="text-[#5C5248]">1,845 – 5,605 Sq.Ft Plots</span>
+                <span className="text-[#6B7280]">1,845 – 5,605 Sq.Ft Plots</span>
               </div>
             </div>
           </div>
@@ -176,17 +176,14 @@ export function CocoBlissView() {
               const Icon = i === 0 ? Leaf : i === 1 ? Sun : Droplets;
               return (
                 <motion.div key={eco.title} variants={staggerItemVariant}>
-                  <SpotlightTiltCard
-                    glowColor="rgba(41, 90, 54, 0.2)"
-                    className="h-full rounded-2xl bg-white border border-[#295A36]/25 p-6 space-y-2.5 shadow-sm"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-[#295A36]/10 text-[#295A36] flex items-center justify-center">
+                  <SpotlightTiltCard className="h-full rounded-2xl bg-white border border-[#E5E7EB] p-6 space-y-2.5 shadow-sm">
+                    <div className="w-11 h-11 rounded-xl bg-[#F7F7F8] border border-[#E5E7EB] text-[#141414] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h2 className="font-display text-2xl font-bold text-[#563826]">
+                    <h2 className="font-display text-xl font-semibold text-[#141414]">
                       {eco.title}
                     </h2>
-                    <p className="text-sm text-[#5C5248] leading-relaxed">
+                    <p className="text-sm text-[#6B7280] leading-relaxed">
                       {eco.desc}
                     </p>
                   </SpotlightTiltCard>
@@ -197,29 +194,29 @@ export function CocoBlissView() {
         </div>
       </section>
 
-      {/* 3. WHY ANAIKATTI & PALM AERIAL SPLIT */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+      {/* 4. WHY ANAIKATTI & PALM AERIAL SPLIT */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-6 space-y-4">
-            <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-semibold text-[#295A36]">
-              <MapPin className="w-4 h-4" />
+            <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
+              <MapPin className="w-4 h-4 text-[#141414]" />
               <span>Why Anaikatti · Nature &amp; Investment</span>
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#563826] leading-tight">
+            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414] leading-tight">
               Nature&apos;s Masterpiece &amp; Smart Growth Value
             </h2>
             <div className="space-y-3 pt-1">
               {COCO_BLISS_CONTENT.whyAnaikatti.map((pt) => (
                 <div
                   key={pt.title}
-                  className="rounded-2xl bg-white border border-[#D3A84C]/35 p-4 flex items-start gap-3 shadow-sm"
+                  className="rounded-2xl bg-[#F7F7F8] border border-[#E5E7EB] p-4 flex items-start gap-3"
                 >
-                  <Compass className="w-5 h-5 text-[#295A36] mt-0.5 shrink-0" />
+                  <Compass className="w-5 h-5 text-[#141414] mt-0.5 shrink-0" />
                   <div>
-                    <h3 className="font-display text-lg font-bold text-[#241E1A]">
+                    <h3 className="font-display text-base font-semibold text-[#141414]">
                       {pt.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#5C5248] mt-0.5 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5 leading-relaxed">
                       {pt.desc}
                     </p>
                   </div>
@@ -229,14 +226,14 @@ export function CocoBlissView() {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-6 space-y-5">
-            <div className="rounded-[1.75rem] overflow-hidden border-2 border-[#D3A84C]/50 shadow-xl">
+            <div className="rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-md">
               <img
                 src="/images/coco-bliss/crops/palm-aerial.jpg"
                 alt="Coco Bliss Coconut Palm Estate Aerial View"
                 className="w-full h-auto object-cover"
               />
             </div>
-            <div className="rounded-[1.75rem] overflow-hidden border border-[#295A36]/25 shadow-lg">
+            <div className="rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-sm">
               <img
                 src="/images/coco-bliss/crops/isometric-master.jpg"
                 alt="Coco Bliss 3D Architectural Masterplan"
@@ -247,28 +244,20 @@ export function CocoBlissView() {
         </div>
       </section>
 
-      {/* 4. FULL-SIZE ANIMATED PARALLAX ARCHITECTURAL TRIO: CLUBHOUSE · POOL · VILLA */}
-      <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-y border-[#D3A84C]/40">
-        <FullBleedAnimatedBackdrop
-          image="/images/banners/aalam-sanctuary-mist-bowl.jpg"
-          alt="Misty Highland Avenues surrounding Coco Bliss"
-          overlayClass="bg-gradient-to-b from-[#295A36]/84 via-[#234C2D]/74 to-[#1D3F26]/88"
-        />
-
-        <div className="max-w-7xl mx-auto space-y-8 relative z-10 text-[#FFFCE8]">
+      {/* 5. ARCHITECTURAL SHOWCASE TRIO: CLUBHOUSE · POOL · VILLA */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F7F7F8] border-y border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-3 flex-wrap">
-                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#E6C46D]">
-                  Crafted Spaces &amp; Rental Income
-                </span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold text-white">
+              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
+                Crafted Spaces &amp; Rental Income
+              </span>
+              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
                 Club House, Pool &amp; Courtyard Villas
               </h2>
             </div>
 
-            <div className="inline-flex flex-wrap gap-1.5 bg-black/25 p-1.5 rounded-full border border-white/20">
+            <div className="inline-flex flex-wrap gap-1.5 bg-white p-1.5 rounded-full border border-[#E5E7EB] shadow-sm">
               {COCO_BLISS_CONTENT.architecturalShowcases.map((sc, i) => (
                 <button
                   key={sc.title}
@@ -276,8 +265,8 @@ export function CocoBlissView() {
                   onClick={() => setSelectedShowcaseIdx(i)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
                     selectedShowcaseIdx === i
-                      ? "bg-[#D3A84C] text-[#241E1A] shadow"
-                      : "text-white/85 hover:text-white"
+                      ? "bg-[#141414] text-white shadow-sm"
+                      : "text-[#6B7280] hover:text-[#141414]"
                   }`}
                 >
                   {sc.title}
@@ -293,9 +282,9 @@ export function CocoBlissView() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.35, ease: LUXURY_EASE }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center rounded-[1.75rem] bg-[#FAF3E3] text-[#241E1A] border-2 border-[#D3A84C]/65 p-5 sm:p-7 shadow-2xl"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center rounded-2xl bg-white text-[#141414] border border-[#E5E7EB] p-5 sm:p-7 shadow-sm"
             >
-              <div className="lg:col-span-7 rounded-2xl overflow-hidden shadow-lg">
+              <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#E5E7EB]">
                 <img
                   src={activeShowcase.image}
                   alt={activeShowcase.title}
@@ -303,15 +292,13 @@ export function CocoBlissView() {
                 />
               </div>
               <div className="lg:col-span-5 space-y-3.5">
-                <span className="text-xs uppercase tracking-[0.2em] text-[#295A36] font-bold">
+                <span className="text-xs uppercase tracking-[0.18em] text-[#6B7280] font-semibold">
                   {activeShowcase.subtitle}
                 </span>
-                <div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#563826]">
-                    {activeShowcase.title}
-                  </h3>
-                </div>
-                <p className="text-sm text-[#5C5248] leading-relaxed">
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#141414]">
+                  {activeShowcase.title}
+                </h3>
+                <p className="text-sm text-[#6B7280] leading-relaxed">
                   {activeShowcase.desc}
                 </p>
 
@@ -319,12 +306,12 @@ export function CocoBlissView() {
                   <img
                     src="/images/coco-bliss/crops/villa-veranda.jpg"
                     alt="Coco Bliss Villa Veranda"
-                    className="rounded-xl h-24 w-full object-cover border border-[#D3A84C]/40"
+                    className="rounded-xl h-24 w-full object-cover border border-[#E5E7EB]"
                   />
                   <img
                     src="/images/coco-bliss/crops/villa-pergola.jpg"
                     alt="Coco Bliss Brick Pergola Gate"
-                    className="rounded-xl h-24 w-full object-cover border border-[#D3A84C]/40"
+                    className="rounded-xl h-24 w-full object-cover border border-[#E5E7EB]"
                   />
                 </div>
               </div>
@@ -333,41 +320,21 @@ export function CocoBlissView() {
         </div>
       </section>
 
-      {/* 5. REAL SITE DRONE PANORAMAS */}
+      {/* 6. REAL SITE DRONE PANORAMAS */}
       <SitePanoramaGallery accent="coco-bliss" />
 
-      {/* 6. 12 NUMBERED AMENITIES & SECURITY */}
-      <section className="relative overflow-hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#EAE4D7] text-[#1E1A17]">
-        {/* Natural Western Ghats & Palm Backdrop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        >
-          <img
-            src="/images/banners/aalam-valley-mist.jpg"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-center scale-105 blur-[3px]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FCF9F0]/45 via-[#FCF9F0]/20 to-[#FCF9F0]/45" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto space-y-10">
+      {/* 7. 12 NUMBERED AMENITIES & SECURITY (CLEAN WHITE & LIGHT GRAY) */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white text-[#141414]">
+        <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 bg-white/75 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-white/70 shadow-sm">
-              <div className="inline-flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-6 bg-[#295A36]" />
-                <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#295A36]">
-                  Numbered Amenities &amp; Lifestyle
-                </span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#1E1A17]">
+            <div className="space-y-2">
+              <OrnamentalRibbonHeader title="Numbered Amenities & Lifestyle" />
+              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#141414]">
                 Amenities Across Every Mood
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 bg-white/80 backdrop-blur-md p-1.5 rounded-full border border-white/70 shadow-sm">
+            <div className="flex flex-wrap gap-1.5 bg-[#F7F7F8] p-1.5 rounded-full border border-[#E5E7EB]">
               {COCO_BLISS_CONTENT.amenityGroups.map((grp, idx) => (
                 <button
                   key={grp.category}
@@ -375,8 +342,8 @@ export function CocoBlissView() {
                   onClick={() => setSelectedAmenityGroupIdx(idx)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
                     selectedAmenityGroupIdx === idx
-                      ? "bg-[#295A36] text-white shadow"
-                      : "text-[#4A423A] hover:text-[#1E1A17]"
+                      ? "bg-[#141414] text-white shadow-sm"
+                      : "text-[#6B7280] hover:text-[#141414]"
                   }`}
                 >
                   {grp.category}
@@ -408,20 +375,20 @@ export function CocoBlissView() {
                 return (
                   <SpotlightTiltCard
                     key={`${am.num}-${am.title}`}
-                    className="rounded-2xl bg-white/80 hover:bg-white/90 backdrop-blur-md border border-white/70 p-5 space-y-2.5 shadow-lg"
+                    className="rounded-2xl bg-[#F7F7F8] border border-[#E5E7EB] p-5 space-y-2.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-sans tabular-nums text-2xl font-semibold text-[#B65234]">
+                      <span className="font-sans tabular-nums text-2xl font-semibold text-[#141414]">
                         {am.num}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-[#295A36]/10 text-[#295A36] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-xl bg-white border border-[#E5E7EB] text-[#141414] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
                     </div>
-                    <h3 className="font-display text-xl font-semibold text-[#1E1A17]">
+                    <h3 className="font-display text-lg font-semibold text-[#141414]">
                       {am.title}
                     </h3>
-                    <p className="text-sm text-[#4A423A] leading-relaxed">
+                    <p className="text-sm text-[#6B7280] leading-relaxed">
                       {am.desc}
                     </p>
                   </SpotlightTiltCard>
@@ -431,55 +398,53 @@ export function CocoBlissView() {
           </AnimatePresence>
 
           <Reveal>
-            <div className="rounded-2xl bg-white/80 backdrop-blur-md border border-white/70 p-6 space-y-5 shadow-lg">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#295A36]">
-                    Manicured Gardens &amp; Outdoor Sports
-                  </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E1A17] mt-0.5">
-                    Turf Court, Children&apos;s Play Park &amp; Avenues
-                  </h3>
-                </div>
+            <div className="rounded-2xl bg-[#F7F7F8] border border-[#E5E7EB] p-6 space-y-5">
+              <div>
+                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#6B7280]">
+                  Manicured Gardens &amp; Outdoor Sports
+                </span>
+                <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#141414] mt-0.5">
+                  Turf Court, Children&apos;s Play Park &amp; Avenues
+                </h3>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <img
                   src="/images/coco-bliss/crops/turf-court.jpg"
                   alt="Coco Bliss Aerial Turf Court"
-                  className="rounded-xl h-40 w-full object-cover border border-black/10 shadow"
+                  className="rounded-xl h-40 w-full object-cover border border-[#E5E7EB]"
                 />
                 <img
                   src="/images/coco-bliss/crops/manicured-lawn.jpg"
                   alt="Manicured Gardens and Gazebo"
-                  className="rounded-xl h-40 w-full object-cover border border-black/10 shadow"
+                  className="rounded-xl h-40 w-full object-cover border border-[#E5E7EB]"
                 />
                 <img
                   src="/images/coco-bliss/crops/play-area.jpg"
                   alt="Children Play Zone"
-                  className="rounded-xl h-40 w-full object-cover border border-black/10 shadow"
+                  className="rounded-xl h-40 w-full object-cover border border-[#E5E7EB]"
                 />
                 <img
                   src="/images/coco-bliss/crops/kids-park.jpg"
                   alt="Landscaped Play Park"
-                  className="rounded-xl h-40 w-full object-cover border border-black/10 shadow"
+                  className="rounded-xl h-40 w-full object-cover border border-[#E5E7EB]"
                 />
               </div>
             </div>
           </Reveal>
 
           <Reveal>
-            <div className="rounded-2xl bg-[#243C28]/88 backdrop-blur-md border border-white/25 text-[#FFFCE8] p-6 sm:p-8 space-y-6 shadow-xl">
+            <div className="rounded-2xl bg-[#141414] text-white p-6 sm:p-8 space-y-6 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#E6C46D]">
+                  <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#D1D5DB]">
                     Exclusive Privacy &amp; Advanced Security
                   </span>
-                  <h3 className="font-display text-3xl font-bold text-white mt-0.5">
+                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white mt-0.5">
                     Smart Biometric &amp; OTP Access Control
                   </h3>
                 </div>
-                <Palmtree className="w-8 h-8 text-[#E6C46D]" />
+                <Palmtree className="w-7 h-7 text-[#D1D5DB]" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -495,15 +460,15 @@ export function CocoBlissView() {
                   return (
                     <div
                       key={sec.title}
-                      className="rounded-2xl bg-white/10 border border-white/15 p-4.5 space-y-2"
+                      className="rounded-xl bg-white/8 border border-white/12 p-4.5 space-y-2"
                     >
-                      <div className="w-9 h-9 rounded-xl bg-[#D3A84C]/20 text-[#E6C46D] flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-lg bg-white/10 text-white flex items-center justify-center">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <h4 className="font-display text-lg font-bold text-white">
+                      <h4 className="font-display text-base font-semibold text-white">
                         {sec.title}
                       </h4>
-                      <p className="text-xs text-white/80 leading-relaxed">
+                      <p className="text-xs text-white/75 leading-relaxed">
                         {sec.desc}
                       </p>
                     </div>
@@ -515,7 +480,10 @@ export function CocoBlissView() {
         </div>
       </section>
 
-      {/* 7. BROCHURE DOWNLOAD SHELF */}
+      {/* 8. EXPLORE AROUND ANAIKATTI */}
+      <AnaikattiExploreCarousel />
+
+      {/* 9. BROCHURE DOWNLOAD SHELF */}
       <BrochureDownloadShelf featuredProject="coco-bliss" />
 
       {/* 9. DIRECT ENQUIRY DESK */}
