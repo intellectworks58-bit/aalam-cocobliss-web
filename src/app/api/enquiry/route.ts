@@ -87,10 +87,23 @@ export async function POST(req: Request) {
       );
     }
 
-    const digits = normalizePhoneDigits(rawPhone).replace(/^\+/, "");
-    if (digits.length < 10 || digits.length > 15) {
+    if (/[a-zA-Z]/.test(rawPhone)) {
       return NextResponse.json(
-        { ok: false, error: "Please enter a valid 10-to-15 digit phone number." },
+        { ok: false, error: "Only numbers are allowed in the phone number field." },
+        { status: 400 }
+      );
+    }
+
+    const digits = normalizePhoneDigits(rawPhone).replace(/^\+/, "");
+    if (
+      digits.length < 10 ||
+      digits.length > 15 ||
+      /^(\d)\1+$/.test(digits) ||
+      (digits.length === 10 && !/^[6-9]\d{9}$/.test(digits)) ||
+      (digits.length === 12 && digits.startsWith("91") && !/^91[6-9]\d{9}$/.test(digits))
+    ) {
+      return NextResponse.json(
+        { ok: false, error: "Please enter a valid, active phone number." },
         { status: 400 }
       );
     }

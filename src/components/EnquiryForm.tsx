@@ -25,6 +25,35 @@ const POPULAR_CITIES = [
   "Kochi",
 ];
 
+function sanitizePhoneInput(value: string): string {
+  const hasPlus = value.startsWith("+");
+  const digitsOnly = value.replace(/\D/g, "").slice(0, 15);
+  return hasPlus ? `+${digitsOnly}` : digitsOnly;
+}
+
+function validatePhoneNumber(value: string): { valid: boolean; message?: string } {
+  if (!value) {
+    return { valid: false, message: "Please enter your phone number." };
+  }
+  if (/[a-zA-Z]/.test(value)) {
+    return { valid: false, message: "Only numbers are allowed in the phone field." };
+  }
+  const digits = value.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 15) {
+    return { valid: false, message: "Enter a valid 10-to-15 digit phone number." };
+  }
+  if (/^(\d)\1+$/.test(digits)) {
+    return { valid: false, message: "Please enter a valid, active phone number." };
+  }
+  if (digits.length === 10 && !/^[6-9]\d{9}$/.test(digits)) {
+    return { valid: false, message: "Indian mobile numbers must start with 6, 7, 8, or 9." };
+  }
+  if (digits.length === 12 && digits.startsWith("91") && !/^91[6-9]\d{9}$/.test(digits)) {
+    return { valid: false, message: "Enter a valid +91 mobile number." };
+  }
+  return { valid: true };
+}
+
 interface EnquiryFormProps {
   defaultProject?: EnquiryProjectChoice;
   plotInterest?: string;
@@ -50,13 +79,23 @@ export function EnquiryForm({
   const [project, setProject] = useState<EnquiryProjectChoice>(defaultProject);
   const [city, setCity] = useState("");
   const [notes, setNotes] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<SubmissionSuccess | null>(null);
 
+  const phoneCheck = validatePhoneNumber(phone);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setPhoneTouched(true);
+
+    if (!phoneCheck.valid) {
+      setError(phoneCheck.message ?? "Please enter a valid phone number.");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -243,25 +282,48 @@ export function EnquiryForm({
         </div>
 
         <div className="space-y-1.5">
-          <label
-            htmlFor={`enquiry-phone-${compact ? "modal" : "page"}`}
-            className="block text-xs uppercase tracking-[0.16em] font-semibold text-[#5A534C]"
-          >
-            Phone Number *
-          </label>
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor={`enquiry-phone-${compact ? "modal" : "page"}`}
+              className="block text-xs uppercase tracking-[0.16em] font-semibold text-[#5A534C]"
+            >
+              Phone Number *
+            </label>
+            {phone.length > 0 && phoneCheck.valid && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#295A36]">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Verified</span>
+              </span>
+            )}
+          </div>
           <div className="relative">
             <Phone className="w-4 h-4 text-[#5A534C] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id={`enquiry-phone-${compact ? "modal" : "page"}`}
               name="phone"
               type="tel"
+              inputMode="numeric"
+              autoComplete="tel"
+              maxLength={16}
               required
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+91 98XXX XXXXX"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#1E1C1A]/15 text-sm text-[#1E1C1A] placeholder:text-[#5A534C]/55 focus:outline-none focus:border-[#7A1818] focus:ring-2 focus:ring-[#7A1818]/15"
+              onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
+              onBlur={() => setPhoneTouched(true)}
+              placeholder="e.g. 9876543210"
+              className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border text-sm text-[#1E1C1A] placeholder:text-[#5A534C]/55 focus:outline-none focus:ring-2 ${
+                phoneTouched && phone.length > 0 && !phoneCheck.valid
+                  ? "border-[#7A1818] focus:border-[#7A1818] focus:ring-[#7A1818]/15"
+                  : phoneCheck.valid
+                  ? "border-[#295A36]/60 focus:border-[#295A36] focus:ring-[#295A36]/15"
+                  : "border-[#1E1C1A]/15 focus:border-[#7A1818] focus:ring-[#7A1818]/15"
+              }`}
             />
           </div>
+          {phoneTouched && phone.length > 0 && !phoneCheck.valid && (
+            <p className="text-[11px] font-medium text-[#7A1818]">
+              {phoneCheck.message}
+            </p>
+          )}
         </div>
       </div>
 
