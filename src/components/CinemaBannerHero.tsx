@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ChevronLeft, ChevronRight, Pause, Play, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { LUXURY_EASE } from "./MotionPrimitives";
 
 export interface CinemaSlide {
@@ -239,14 +239,14 @@ export function CinemaBannerHero({
           className="pointer-events-none absolute inset-x-0 top-0 h-3/5 bg-gradient-to-tr from-transparent via-white/10 to-[#E6C46D]/14 mix-blend-soft-light animate-mist"
         />
 
-        {/* Delicate Top Nav Readability Feather + Soft Bottom Card Transition Feather */}
+        {/* Delicate Top Nav Readability Feather + Deep Bottom Atmospheric Scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 via-black/18 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 via-black/20 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#1B1612]/60 via-[#1B1612]/20 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#120E0C]/88 via-[#120E0C]/45 to-transparent"
         />
       </motion.div>
 
@@ -259,9 +259,12 @@ export function CinemaBannerHero({
             animate={{ opacity: 1, y: 0 }}
             exit={reducedMotion ? undefined : { opacity: 0, y: 4 }}
             transition={{ duration: 0.35, ease: LUXURY_EASE }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF3E3]/92 backdrop-blur-md border border-[#C79A3B]/55 text-[11px] uppercase tracking-[0.16em] font-semibold text-[#7A1818] shadow-md"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-[11px] uppercase tracking-[0.16em] font-medium text-white shadow-sm"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#C79A3B] shrink-0" />
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full bg-[#E6C46D]"
+            />
             <span>{current.captionBadge}</span>
           </motion.div>
         </AnimatePresence>
@@ -304,20 +307,16 @@ export function CinemaBannerHero({
         </div>
       </div>
 
-      {/* Bottom Floating Warm Brochure-Ivory Architectural Card */}
+      {/* Bottom Transparent Frosted-Glass Architectural Overlay */}
       <motion.div
         style={reducedMotion ? undefined : { y: scrollCardY }}
         initial={reducedMotion ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: LUXURY_EASE }}
-        className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-5 sm:pb-7"
+        className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-5 sm:pb-8"
       >
-        <div
-          className={`relative overflow-hidden rounded-3xl ${
-            isCoco ? "bg-[#FFFCE8]/93" : "bg-[#FAF3E3]/93"
-          } backdrop-blur-xl border-2 border-[#C79A3B]/60 p-4 sm:p-6 lg:p-7 shadow-[0_24px_60px_rgba(36,30,26,0.34)] grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-center`}
-        >
-          {/* Animated Slide Timer Progress Line Along Top Border of Card */}
+        <div className="relative overflow-hidden rounded-2xl bg-black/30 backdrop-blur-md border border-white/18 p-5 sm:p-6 lg:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.35)] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          {/* Animated Slide Timer Progress Line Along Top Border */}
           {playing && slides.length > 1 && !reducedMotion && (
             <motion.span
               key={`hero-bar-${activeSlot.seq}`}
@@ -325,35 +324,29 @@ export function CinemaBannerHero({
               animate={{ scaleX: 1 }}
               transition={{ duration: SLIDE_DURATION_S, ease: "linear" }}
               aria-hidden="true"
-              className={`absolute top-0 left-0 right-0 h-[3px] origin-left ${
-                isCoco
-                  ? "bg-gradient-to-r from-[#295A36] via-[#D3A84C] to-[#295A36]"
-                  : "bg-gradient-to-r from-[#7A1818] via-[#C79A3B] to-[#7A1818]"
+              className={`absolute top-0 left-0 right-0 h-[2px] origin-left ${
+                isCoco ? "bg-[#8AD19C]" : "bg-[#E6C46D]"
               }`}
             />
           )}
 
-          <div className="lg:col-span-8 space-y-2">
-            <div className="flex flex-wrap items-center gap-3">
-              <span
-                className={`text-[11px] uppercase tracking-[0.2em] font-bold ${
-                  isCoco ? "text-[#295A36]" : "text-[#7A1818]"
-                }`}
-              >
+          <div className="lg:col-span-8 space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E6C46D]">
                 {eyebrow}
               </span>
               {scriptAccent && (
-                <span className="font-script text-2xl sm:text-3xl text-[#8B5A2B] leading-none">
+                <span className="text-[11px] uppercase tracking-[0.14em] text-white/75 font-medium border-l border-white/25 pl-2.5">
                   {scriptAccent}
                 </span>
               )}
             </div>
 
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight text-[#241E1A]">
+            <h1 className="font-sans text-2xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-tight leading-[1.14] text-white">
               {headline}
             </h1>
 
-            <div className="text-xs sm:text-sm text-[#5C5248] max-w-2xl leading-relaxed">
+            <div className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
               {subheadline}
             </div>
 
@@ -361,22 +354,18 @@ export function CinemaBannerHero({
           </div>
 
           {/* Right Thumb Strip + Live Metrics */}
-          <div className="lg:col-span-4 flex flex-col lg:items-end justify-between gap-3.5 border-t lg:border-t-0 lg:border-l border-[#C79A3B]/30 pt-3 lg:pt-0 lg:pl-5">
+          <div className="lg:col-span-4 flex flex-col lg:items-end justify-between gap-3.5 border-t lg:border-t-0 lg:border-l border-white/15 pt-3.5 lg:pt-0 lg:pl-5">
             {stats && stats.length > 0 && (
               <div className="grid grid-cols-3 gap-2 w-full">
                 {stats.map((st) => (
                   <div
                     key={st.label}
-                    className="rounded-xl bg-white/80 border border-[#C79A3B]/35 px-2.5 py-2 text-center"
+                    className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/18 px-2.5 py-2.5 text-center"
                   >
-                    <span
-                      className={`block font-display text-lg sm:text-xl font-bold ${
-                        isCoco ? "text-[#295A36]" : "text-[#7A1818]"
-                      }`}
-                    >
+                    <span className="block font-sans tabular-nums text-lg sm:text-xl font-semibold tracking-tight text-white">
                       {st.value}
                     </span>
-                    <span className="block text-[9px] sm:text-[10px] uppercase tracking-wider text-[#5C5248] font-semibold">
+                    <span className="block text-[9px] sm:text-[10px] uppercase tracking-wider text-white/75 font-medium mt-0.5">
                       {st.label}
                     </span>
                   </div>
@@ -396,10 +385,8 @@ export function CinemaBannerHero({
                     aria-label={`View slide ${sl.captionBadge}`}
                     className={`relative rounded-lg overflow-hidden transition-all shrink-0 cursor-pointer border-2 ${
                       active
-                        ? isCoco
-                          ? "w-14 h-9 border-[#295A36] shadow-md scale-[1.03]"
-                          : "w-14 h-9 border-[#7A1818] shadow-md scale-[1.03]"
-                        : "w-10 h-8 border-black/15 opacity-70 hover:opacity-100"
+                        ? "w-14 h-9 border-[#E6C46D] shadow-md scale-[1.03]"
+                        : "w-10 h-8 border-white/25 opacity-70 hover:opacity-100"
                     }`}
                   >
                     <img
@@ -415,9 +402,7 @@ export function CinemaBannerHero({
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
                         transition={{ duration: SLIDE_DURATION_S, ease: "linear" }}
-                        className={`absolute bottom-0 left-0 right-0 h-[2px] origin-left ${
-                          isCoco ? "bg-[#295A36]" : "bg-[#7A1818]"
-                        }`}
+                        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#E6C46D]"
                       />
                     )}
                   </button>

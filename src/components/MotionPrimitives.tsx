@@ -5,8 +5,6 @@ import {
   animate,
   motion,
   useInView,
-  useMotionTemplate,
-  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -17,7 +15,7 @@ import {
 export const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function ScrollProgressBar({
-  colorClass = "from-[#7A1818] via-[#C79A3B] to-[#243C28]",
+  colorClass = "bg-[#7A1818]/80",
 }: {
   colorClass?: string;
 }) {
@@ -31,7 +29,7 @@ export function ScrollProgressBar({
   return (
     <motion.div
       style={{ scaleX }}
-      className={`fixed top-0 left-0 right-0 h-[3px] origin-left z-50 bg-gradient-to-r ${colorClass}`}
+      className={`fixed top-0 left-0 right-0 h-[2px] origin-left z-50 ${colorClass}`}
       aria-hidden="true"
     />
   );
@@ -172,40 +170,17 @@ export function FullBleedAnimatedBackdrop({
 export function SpotlightTiltCard({
   children,
   className = "",
-  glowColor = "rgba(199, 154, 59, 0.24)",
 }: {
   children: React.ReactNode;
   className?: string;
   glowColor?: string;
 }) {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const [hovered, setHovered] = useState(false);
-
-  const background = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, ${glowColor}, transparent 75%)`;
-
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  }
-
   return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.3, ease: LUXURY_EASE }}
-      className={`relative overflow-hidden ${className}`}
+    <div
+      className={`relative overflow-hidden transition-colors duration-200 ${className}`}
     >
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-10"
-        style={{ background, opacity: hovered ? 1 : 0 }}
-      />
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -247,56 +222,44 @@ export function OrnamentalRibbonHeader({
 }) {
   const isCoco = theme === "coco-bliss";
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.94 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.55, ease: LUXURY_EASE }}
-      className="inline-flex items-center gap-3 px-6 py-2 rounded-full shadow-md border border-[#D4AF37]/65 text-white"
-      style={{
-        background: isCoco
-          ? "linear-gradient(135deg, #295A36 0%, #1F4429 100%)"
-          : "linear-gradient(135deg, #8B1E1E 0%, #681111 100%)",
-      }}
-    >
-      <span className="text-[#E6C46D] text-xs select-none" aria-hidden="true">
-        ✦
-      </span>
-      <span className="font-display text-sm sm:text-base font-bold tracking-wide">
+    <div className="inline-flex items-center gap-3">
+      <span
+        aria-hidden="true"
+        className={`h-px w-6 ${isCoco ? "bg-[#295A36]" : "bg-[#7A1818]"}`}
+      />
+      <span
+        className={`text-[11px] uppercase tracking-[0.18em] font-semibold ${
+          isCoco ? "text-[#295A36]" : "text-[#7A1818]"
+        }`}
+      >
         {title}
       </span>
-      <span className="text-[#E6C46D] text-xs select-none" aria-hidden="true">
-        ✦
-      </span>
-    </motion.div>
+    </div>
   );
 }
 
 export function EditorialMarquee({
   items,
-  bgClass = "bg-[#7A1818] text-[#FAF3E3] border-y border-[#C79A3B]/45",
+  bgClass = "bg-[#1E1A17] text-[#FAF6EE] border-y border-[#C79A3B]/25",
 }: {
   items: string[];
   bgClass?: string;
 }) {
-  const repeated = [...items, ...items, ...items];
   return (
-    <div className={`overflow-hidden py-3 select-none ${bgClass}`}>
-      <motion.div
-        className="flex whitespace-nowrap gap-8 w-max"
-        animate={{ x: ["0%", "-33.333%"] }}
-        transition={{ repeat: Infinity, duration: 28, ease: "linear" }}
-      >
-        {repeated.map((label, idx) => (
-          <div
-            key={`${label}-${idx}`}
-            className="flex items-center gap-8 text-[11px] sm:text-xs font-semibold tracking-[0.2em]"
-          >
+    <div className={`py-3.5 px-4 sm:px-6 lg:px-8 ${bgClass}`}>
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center md:justify-between gap-x-6 gap-y-2 text-[11px] font-medium tracking-[0.14em] uppercase">
+        {items.map((label, idx) => (
+          <React.Fragment key={label}>
             <span>{label}</span>
-            <span className="text-[#E6C46D] text-[10px]">✦</span>
-          </div>
+            {idx < items.length - 1 && (
+              <span
+                aria-hidden="true"
+                className="hidden md:inline-block h-3 w-px bg-current opacity-25"
+              />
+            )}
+          </React.Fragment>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

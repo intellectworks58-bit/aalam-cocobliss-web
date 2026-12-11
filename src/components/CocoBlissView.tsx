@@ -37,7 +37,6 @@ import {
   StaggerGrid,
   staggerItemVariant,
 } from "./MotionPrimitives";
-import { PlotExplorer } from "./PlotExplorer";
 import { BrochureDownloadShelf } from "./BrochureDownloadShelf";
 import { EnquirySection } from "./EnquirySection";
 
@@ -81,7 +80,7 @@ export function CocoBlissView() {
 
   return (
     <div className="min-h-screen bg-[#FFFCE8] text-[#241E1A] coco-texture">
-      <ScrollProgressBar colorClass="from-[#295A36] via-[#D3A84C] to-[#B65234]" />
+      <ScrollProgressBar colorClass="bg-[#295A36]" />
 
       {/* 1. COMPACT FULL-SIZE ANIMATED HERO BANNER */}
       <CinemaBannerHero
@@ -92,7 +91,7 @@ export function CocoBlissView() {
         headline={
           <>
             Mindful Living,{" "}
-            <span className="italic text-[#295A36]">Redefined.</span>
+            <span className="text-[#E6C46D]">Redefined.</span>
           </>
         }
         subheadline="Lush coconut palm sanctuaries, craft terracotta Club House, 9.00m solar-lit internal roads, and 151 RERA-registered residential plots across Blocks A & B in Anaikatti."
@@ -129,9 +128,9 @@ export function CocoBlissView() {
             <button
               type="button"
               onClick={() => openBrochure("coco-bliss", 1)}
-              className="px-4 py-2.5 rounded-full bg-white hover:bg-[#F7F1D5] border border-[#D3A84C]/55 text-[#241E1A] text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+              className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
             >
-              <Eye className="w-4 h-4 text-[#295A36]" />
+              <Eye className="w-4 h-4 text-[#E6C46D]" />
               <span>Preview 10 Spreads</span>
             </button>
           </>
@@ -160,13 +159,13 @@ export function CocoBlissView() {
             />
             <div className="flex flex-wrap gap-6 text-xs sm:text-sm">
               <div>
-                <span className="font-display text-lg font-bold text-[#295A36] block">
+                <span className="font-sans tabular-nums text-base sm:text-lg font-semibold text-[#295A36] block">
                   K-RERA/PRJ/PKD/132/2025
                 </span>
                 <span className="text-[#5C5248]">www.rera.kerala.gov.in</span>
               </div>
               <div>
-                <span className="font-display text-lg font-bold text-[#563826] block">
+                <span className="font-sans tabular-nums text-base sm:text-lg font-semibold text-[#563826] block">
                   Block A (73) &amp; Block B (78)
                 </span>
                 <span className="text-[#5C5248]">1,845 – 5,605 Sq.Ft Plots</span>
@@ -208,7 +207,7 @@ export function CocoBlissView() {
               <MapPin className="w-4 h-4" />
               <span>Why Anaikatti · Nature &amp; Investment</span>
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#563826] leading-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#563826] leading-tight">
               Nature&apos;s Masterpiece &amp; Smart Growth Value
             </h2>
             <div className="space-y-3 pt-1">
@@ -262,14 +261,11 @@ export function CocoBlissView() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="text-xs uppercase tracking-[0.22em] font-semibold text-[#E6C46D]">
+                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#E6C46D]">
                   Crafted Spaces &amp; Rental Income
                 </span>
-                <span className="font-script text-3xl text-[#E6C46D]">
-                  {activeShowcase.title}
-                </span>
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white">
+              <h2 className="font-display text-3xl sm:text-5xl font-semibold text-white">
                 Club House, Pool &amp; Courtyard Villas
               </h2>
             </div>
@@ -312,11 +308,8 @@ export function CocoBlissView() {
                 <span className="text-xs uppercase tracking-[0.2em] text-[#295A36] font-bold">
                   {activeShowcase.subtitle}
                 </span>
-                <div className="flex items-baseline gap-3">
-                  <span className="font-script text-4xl text-[#8B5A2B]">
-                    {activeShowcase.title.split(" ")[0]}
-                  </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#563826]">
+                <div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#563826]">
                     {activeShowcase.title}
                   </h3>
                 </div>
@@ -354,7 +347,7 @@ export function CocoBlissView() {
                 title="Numbered Amenities & Lifestyle"
                 theme="coco-bliss"
               />
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#563826]">
+              <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#563826]">
                 Amenities Across Every Mood
               </h2>
             </div>
@@ -404,7 +397,7 @@ export function CocoBlissView() {
                     className="rounded-2xl bg-white border border-[#D3A84C]/40 p-5 space-y-2.5 shadow-sm"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-display text-3xl font-bold text-[#B65234]">
+                      <span className="font-sans tabular-nums text-2xl font-semibold text-[#B65234]">
                         {am.num}
                       </span>
                       <div className="w-10 h-10 rounded-xl bg-[#295A36]/10 text-[#295A36] flex items-center justify-center">
@@ -509,10 +502,7 @@ export function CocoBlissView() {
         </div>
       </section>
 
-      {/* 7. COCO BLISS 151-PLOT EXPLORER & LAYOUT MAP */}
-      <PlotExplorer projectId="coco-bliss" />
-
-      {/* 8. BROCHURE DOWNLOAD SHELF */}
+      {/* 7. BROCHURE DOWNLOAD SHELF */}
       <BrochureDownloadShelf featuredProject="coco-bliss" />
 
       {/* 9. DIRECT ENQUIRY DESK */}

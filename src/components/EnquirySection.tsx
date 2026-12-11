@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Compass, Download, Sparkles, ShieldCheck } from "lucide-react";
+import { Download, ShieldCheck } from "lucide-react";
 import type { EnquiryProjectChoice } from "@/app/api/enquiry/route";
 import { EnquiryForm } from "./EnquiryForm";
 import { Reveal } from "./MotionPrimitives";
@@ -34,11 +34,11 @@ export function EnquirySection({
               }`}
             >
               <div className="space-y-4 relative z-10">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-monument uppercase tracking-[0.2em] font-semibold text-[#E6C46D]">
-                  <Compass className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E6C46D]">
+                  <span aria-hidden="true" className="h-px w-5 bg-[#E6C46D]" />
                   <span>Direct Project Enquiry</span>
                 </span>
-                <h2 className="font-monument text-2xl sm:text-4xl font-bold leading-tight text-white">
+                <h2 className="font-monument text-2xl sm:text-4xl font-semibold leading-tight text-white">
                   Plan Your Visit to Anaikatti&apos;s Hidden Crown
                 </h2>
                 <p className="text-sm text-white/80 leading-relaxed">
@@ -48,9 +48,8 @@ export function EnquirySection({
 
               <div className="space-y-4 relative z-10">
                 <div className="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2 text-xs sm:text-sm">
-                  <div className="flex items-center gap-2 text-[#E6C46D] font-semibold">
-                    <Sparkles className="w-4 h-4" />
-                    <span>Official Credentials</span>
+                  <div className="text-[#E6C46D] text-[11px] uppercase tracking-[0.16em] font-semibold">
+                    Official Credentials
                   </div>
                   <p className="text-white/85">
                     Aalam Web: <strong>www.aalamworld.com</strong>

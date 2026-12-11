@@ -48,7 +48,6 @@ import {
   StaggerGrid,
   staggerItemVariant,
 } from "./MotionPrimitives";
-import { PlotExplorer } from "./PlotExplorer";
 import { BrochureDownloadShelf } from "./BrochureDownloadShelf";
 import { EnquirySection } from "./EnquirySection";
 
@@ -115,7 +114,7 @@ export function AalamView() {
 
   return (
     <div className="min-h-screen bg-[#FAF3E3] text-[#241E1A] parchment-texture">
-      <ScrollProgressBar colorClass="from-[#7A1818] via-[#C79A3B] to-[#243C28]" />
+      <ScrollProgressBar colorClass="bg-[#7A1818]" />
 
       {/* 1. COMPACT FULL-SIZE ANIMATED HERO BANNER */}
       <CinemaBannerHero
@@ -126,15 +125,15 @@ export function AalamView() {
         headline={
           <>
             Where Families{" "}
-            <span className="italic text-[#7A1818]">Grow Together.</span>
+            <span className="text-[#E6C46D]">Grow Together.</span>
           </>
         }
         subheadline={
           <div className="space-y-1">
-            <p className="font-tamil text-sm sm:text-base text-[#7A1818] font-semibold">
+            <p className="font-tamil text-sm sm:text-base text-[#E6C46D] font-medium">
               {AALAM_CONTENT.tamilTagline}
             </p>
-            <p className="text-xs sm:text-sm text-[#5C5248] italic">
+            <p className="text-xs sm:text-sm text-white/80">
               &ldquo;{AALAM_CONTENT.tamilTranslation}&rdquo; — Our Roots: Coco Bliss
             </p>
           </div>
@@ -172,9 +171,9 @@ export function AalamView() {
             <button
               type="button"
               onClick={() => openBrochure("aalam", 1)}
-              className="px-4 py-2.5 rounded-full bg-white hover:bg-[#F3E8CE] border border-[#C79A3B]/50 text-[#241E1A] text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+              className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
             >
-              <Eye className="w-4 h-4 text-[#7A1818]" />
+              <Eye className="w-4 h-4 text-[#E6C46D]" />
               <span>Preview 10 Spreads</span>
             </button>
           </>
@@ -223,7 +222,7 @@ export function AalamView() {
               <Mountain className="w-4 h-4" />
               <span>The Western Ghats – Hidden Crown</span>
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#7A1818] leading-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#7A1818] leading-tight">
               Anaikatti Is Not Just a Location,{" "}
               <span className="italic text-[#241E1A]">It Is a Feeling.</span>
             </h2>
@@ -248,7 +247,7 @@ export function AalamView() {
         <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-7 space-y-5">
             <OrnamentalRibbonHeader title="Why we named AALAM?" theme="aalam" />
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#7A1818]">
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#7A1818]">
               One Root, Many Branches &amp; Generations
             </h2>
             <div className="space-y-2.5">
@@ -289,11 +288,11 @@ export function AalamView() {
                 title="Managed Rental Program"
                 theme="aalam"
               />
-              <span className="font-script text-2xl sm:text-3xl text-[#8B5A2B]">
+              <span className="text-[11px] uppercase tracking-[0.16em] font-medium text-[#5C5248] border-l border-[#C79A3B]/45 pl-3">
                 True Passive Income
               </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#7A1818]">
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#7A1818]">
               A Lifestyle That Pays You Back
             </h2>
             <p className="text-sm sm:text-base text-[#5C5248] leading-relaxed">
@@ -376,7 +375,7 @@ export function AalamView() {
                 }
                 theme={amenityTab === "signature" ? "aalam" : "coco-bliss"}
               />
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#241E1A]">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#241E1A]">
                 Curated Amenities &amp; Outdoor Life
               </h2>
             </div>
@@ -608,10 +607,7 @@ export function AalamView() {
         </div>
       </section>
 
-      {/* 8. AALAM 147-PLOT EXPLORER & LAYOUT MAP */}
-      <PlotExplorer projectId="aalam" />
-
-      {/* 9. BROCHURE DOWNLOAD SHELF */}
+      {/* 8. BROCHURE DOWNLOAD SHELF */}
       <BrochureDownloadShelf featuredProject="aalam" />
 
       {/* 10. DIRECT ENQUIRY DESK */}

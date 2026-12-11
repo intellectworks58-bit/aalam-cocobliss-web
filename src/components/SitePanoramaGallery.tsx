@@ -46,7 +46,7 @@ export function SitePanoramaGallery({
               title="On-Site Drone & Gateway Photography"
               theme={isCoco ? "coco-bliss" : "aalam"}
             />
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#241E1A]">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#241E1A]">
               Real Progress on Ground in Anaikatti
             </h2>
             <p className="text-sm text-[#5C5248]">

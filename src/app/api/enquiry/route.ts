@@ -71,11 +71,22 @@ async function persistEnquiry(record: StoredEnquiry): Promise<void> {
 
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL?.trim();
   if (webhookUrl) {
-    await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(record),
-    }).catch((err) => console.error("Enquiry webhook failed:", err));
+    try {
+      const webhookRes = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        redirect: "follow",
+        body: JSON.stringify({
+          ...record,
+          source: "Aalam & Coco Bliss Website",
+        }),
+      });
+      if (!webhookRes.ok) {
+        console.error(`Enquiry webhook returned ${webhookRes.status}`);
+      }
+    } catch (err) {
+      console.error("Enquiry webhook failed:", err);
+    }
   }
 }
 

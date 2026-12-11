@@ -33,7 +33,7 @@ export function BrochureDownloadShelf({
               title="Official Brochure Studio & Print PDFs"
               theme={featuredProject === "coco-bliss" ? "coco-bliss" : "aalam"}
             />
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#241E1A]">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#241E1A]">
               Preview Every Spread or Save the Complete Print PDF
             </h2>
             <p className="text-sm text-[#5C5248]">

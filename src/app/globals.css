@@ -2,16 +2,15 @@
 @import "./local-fonts.css";
 
 :root {
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-tamil: 'Noto Sans Tamil', sans-serif;
 
-  /* Brochure-Matched Ivory & Sunlit Cream Surfaces */
-  --surface-ivory: #FAF3E3;
-  --surface-linen: #F3E8CE;
-  --surface-cream: #FFFCE8;
-  --ink-charcoal: #241E1A;
+  /* Clean Architectural Surfaces */
+  --surface-ivory: #FAF6EE;
+  --surface-linen: #F2EBD9;
+  --surface-cream: #FCF9F0;
+  --ink-charcoal: #1E1A17;
   --ink-muted: #5C5248;
 
   /* Aalam Brand Tokens */
@@ -49,35 +48,27 @@ body {
 }
 
 .font-monument {
-  font-family: var(--font-serif);
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
+  font-weight: 600;
 }
 
 .font-display {
-  font-family: var(--font-serif);
-}
-
-.font-script {
-  font-family: var(--font-script);
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
 }
 
 .font-tamil {
   font-family: var(--font-tamil);
 }
 
-/* Warm Brochure Paper Textures */
+/* Clean Architectural Paper Surfaces */
 .parchment-texture {
-  background-color: #FAF3E3;
-  background-image:
-    radial-gradient(at 12% 18%, rgba(199, 154, 59, 0.13) 0, transparent 48%),
-    radial-gradient(at 88% 78%, rgba(122, 24, 24, 0.055) 0, transparent 48%);
+  background-color: #FAF6EE;
 }
 
 .coco-texture {
-  background-color: #FFFCE8;
-  background-image:
-    radial-gradient(at 18% 15%, rgba(41, 90, 54, 0.08) 0, transparent 45%),
-    radial-gradient(at 85% 80%, rgba(182, 82, 52, 0.07) 0, transparent 45%);
+  background-color: #FCF9F0;
 }
 
 /* Animated Mist & Sunlight Shimmer */

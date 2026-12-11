@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -12,11 +12,10 @@ import {
   Leaf,
   Palmtree,
   ShieldCheck,
-  Sparkles,
   Sun,
   Trees,
 } from "lucide-react";
-import { PROJECTS, type ProjectId } from "@/data/projects";
+import { PROJECTS } from "@/data/projects";
 import { useAppModal } from "./AppContext";
 import { CinemaBannerHero, type CinemaSlide } from "./CinemaBannerHero";
 import { SitePanoramaGallery } from "./SitePanoramaGallery";
@@ -31,7 +30,6 @@ import {
   StaggerGrid,
   staggerItemVariant,
 } from "./MotionPrimitives";
-import { PlotExplorer } from "./PlotExplorer";
 import { BrochureDownloadShelf } from "./BrochureDownloadShelf";
 import { EnquirySection } from "./EnquirySection";
 
@@ -70,8 +68,6 @@ const PORTAL_SLIDES: CinemaSlide[] = [
 
 export function PortalView() {
   const { openBrochure, openEnquiry } = useAppModal();
-  const [activeExplorerProject, setActiveExplorerProject] =
-    useState<ProjectId>("aalam");
 
   return (
     <div className="min-h-screen bg-[#FAF3E3] text-[#241E1A] parchment-texture">
@@ -86,7 +82,7 @@ export function PortalView() {
         headline={
           <>
             Two Sanctuaries.{" "}
-            <span className="italic text-[#7A1818]">
+            <span className="text-[#E6C46D]">
               One Rooted Heritage.
             </span>
           </>
@@ -125,9 +121,9 @@ export function PortalView() {
             <button
               type="button"
               onClick={() => openBrochure("aalam", 1)}
-              className="px-4 py-2.5 rounded-full bg-white hover:bg-[#F3E8CE] border border-[#C79A3B]/50 text-[#241E1A] text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer shadow-sm"
+              className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer shadow-sm"
             >
-              <BookOpen className="w-4 h-4 text-[#7A1818]" />
+              <BookOpen className="w-4 h-4 text-[#E6C46D]" />
               <span>Brochures</span>
             </button>
           </>
@@ -151,7 +147,7 @@ export function PortalView() {
           <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#C79A3B]/35 pb-6">
             <div className="space-y-2.5 max-w-2xl">
               <OrnamentalRibbonHeader title="Explore Both Communities" theme="aalam" />
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#7A1818] leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#7A1818] leading-tight">
                 Two Complementary Ways to Belong
               </h2>
             </div>
@@ -269,14 +265,11 @@ export function PortalView() {
 
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2.5 flex-wrap">
-                        <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#295A36]">
+                        <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#295A36]">
                           Our Roots · EcoSerenity Villas
                         </span>
-                        <span className="font-script text-2xl text-[#8B5A2B]">
-                          Mindful Living
-                        </span>
                       </div>
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#241E1A]">
+                      <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#241E1A]">
                         Coco Bliss — Villas &amp; Plots
                       </h3>
                       <p className="text-sm text-[#5C5248] leading-relaxed">
@@ -340,7 +333,7 @@ export function PortalView() {
                 title="Why Anaikatti · Western Ghats Crown"
                 theme="coco-bliss"
               />
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#241E1A]">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#241E1A]">
                 Nature, Sustainability &amp; Lasting Value
               </h2>
             </div>
@@ -396,41 +389,7 @@ export function PortalView() {
       {/* 4. REAL SITE DRONE & ARCHITECTURE GALLERY */}
       <SitePanoramaGallery accent="aalam" />
 
-      {/* 5. UNIFIED INTERACTIVE PLOT EXPLORER */}
-      <div className="pt-10 bg-[#FAF3E3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#5C5248]">
-            <Sparkles className="w-4 h-4 text-[#7A1818]" />
-            <span>Switch Surveyed Plot Database:</span>
-          </div>
-
-          <div className="inline-flex p-1.5 rounded-full bg-white border border-[#C79A3B]/45 shadow-sm self-start">
-            {(["aalam", "coco-bliss"] as ProjectId[]).map((pid) => {
-              const active = activeExplorerProject === pid;
-              return (
-                <button
-                  key={pid}
-                  type="button"
-                  onClick={() => setActiveExplorerProject(pid)}
-                  className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
-                    active
-                      ? pid === "aalam"
-                        ? "bg-[#7A1818] text-white shadow"
-                        : "bg-[#295A36] text-white shadow"
-                      : "text-[#5C5248] hover:text-[#241E1A]"
-                  }`}
-                >
-                  {pid === "aalam" ? "AALAM (147 Plots)" : "Coco Bliss (151 Plots)"}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <PlotExplorer projectId={activeExplorerProject} />
-      </div>
-
-      {/* 6. PRO BROCHURE SHOWCASE & DOWNLOAD SHELF */}
+      {/* 5. PRO BROCHURE SHOWCASE & DOWNLOAD SHELF */}
       <BrochureDownloadShelf />
 
       {/* 7. INLINE ENQUIRY DESK */}
